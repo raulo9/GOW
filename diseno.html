@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documento de diseño · Nueve Reinos</title>
+  <meta name="description" content="Documento de diseño del proyecto Nueve Reinos: idea, decisiones, funcionalidades, problemas y mejoras.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="oscuro">
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="logo" href="index.html"><img src="img/logo.png" alt="God of War · Nueve Reinos, inicio" width="800" height="174"></a>
+      <button class="boton" id="btnTema" type="button" aria-pressed="true" aria-label="Modo oscuro activado"><img src="img/modo-oscuro.png" alt="" width="245" height="193"></button>
+      <button class="boton" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><img src="img/hamburguesa.png" alt="" width="1438" height="745"></button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Catálogo</a></li>
+          <li><a href="anotar.html">Añadir entrada</a></li>
+          <li><a href="diseno.html" aria-current="page">Documento de diseño</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PORTADA ===== -->
+  <section class="portada diseno">
+    <div class="contenedor">
+      <h1>Documento de diseño: Nueve Reinos</h1>
+      <p>Raúl Oliva García · 2º DAW · Diseño de Interfaces Web · Primer proyecto con JavaScript</p>
+    </div>
+  </section>
+
+  <main id="contenido" class="contenedor documento">
+
+    <!-- ===== 1. IDEA ===== -->
+    <section>
+      <h2>1. La idea del proyecto y a quién va dirigido</h2>
+      <p>He creado una guía interactiva de <strong>God of War (2018)</strong>, un videojuego que me gusta mucho. En ella se pueden consultar personajes, enemigos, armas y reinos, buscar por texto, filtrar por categoría, ordenar por poder o peligro y marcar favoritos. Además, la persona puede añadir sus propias entradas con un formulario.</p>
+      <p>Va dirigida a jugadores que quieren recordar rápidamente quién es cada personaje o dónde aparece algo, y también a gente que acaba de empezar el juego y quiere situarse. He elegido este tema porque tengo conocimiento de él y eso me ha permitido concentrarme en entender el JavaScript y no en inventar contenido. Todos los textos los he escrito yo con mis palabras. Las imágenes de las tarjetas las he conseguido yo y están en la carpeta <code>img/</code>; indico su procedencia en el apartado 6. Los valores de poder y peligro son una valoración mía, no datos oficiales.</p>
+    </section>
+
+    <!-- ===== 2. DECISIONES DE DISEÑO ===== -->
+    <section>
+      <h2>2. Decisiones de diseño</h2>
+
+      <h3>Estructura</h3>
+      <p>La web tiene tres páginas enlazadas desde un menú común: el catálogo (<code>index.html</code>), el formulario para añadir entradas (<code>anotar.html</code>) y este documento. Todas comparten la hoja <code>css/estilos.css</code> y el script <code>js/main.js</code>. Usé un único JavaScript para las tres páginas y cada parte solo se activa si en la página existe su elemento. Así no repito código de la cabecera, el modo oscuro y el menú.</p>
+      <p>Uso HTML semántico (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>) y todo lo que se pulsa es un <code>button</code> o un enlace.</p>
+
+      <h3>Wireframes</h3>
+      <p>Diseñé primero el móvil y después amplié a tableta y escritorio (enfoque <em>mobile first</em>). Estos son los esquemas que seguí:</p>
+      <div class="wireframes">
+        <div class="wire una" role="img" aria-label="Wireframe móvil: cabecera, controles y una columna de tarjetas">
+          <strong>Móvil (360 px)</strong>
+          <div>Logo · Modo oscuro · Menú</div>
+          <div>Buscador</div>
+          <div>Categoría</div>
+          <div>Orden</div>
+          <div>Tarjeta</div>
+          <div>Tarjeta</div>
+          <div>Pie</div>
+        </div>
+        <div class="wire" role="img" aria-label="Wireframe escritorio: cabecera con menú, controles en una fila y tres columnas de tarjetas">
+          <strong>Escritorio (1280 px)</strong>
+          <div>Logo · Catálogo · Añadir entrada · Documento · Modo oscuro</div>
+          <div>Buscador · Categoría · Orden · Favoritos · Limpiar</div>
+          <div class="fila"><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div></div>
+          <div class="fila"><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div></div>
+          <div>Pie</div>
+        </div>
+      </div>
+      <p>En tableta (768 px) las tarjetas pasan a dos columnas y los controles a dos columnas. En escritorio, a tres columnas (así las imágenes salen más grandes) y el menú se ve siempre, sin botón.</p>
+
+      <h3>Paleta</h3>
+      <p>Quería que la web se sintiera como el juego: oscura, fría y con el rojo de Kratos como protagonista. En modo oscuro uso negro y rojo, con blancos huesos para el texto. En modo claro uso blancos, grises y el mismo rojo, un poco más oscuro para que el texto se lea bien. He quitado los naranjas y los azules que tenía al principio. Cada categoría tiene su propio tono (hueso, rojo, acero y rosa oscuro) en el borde de la tarjeta, pero además lleva su nombre escrito, para no depender solo del color. Todos los colores están en variables CSS, y cambian cuando JavaScript añade la clase <code>oscuro</code> al <code>body</code>. La cabecera, la portada y el pie son siempre oscuros en los dos modos, como una pantalla de menú de videojuego.</p>
+      <div class="paleta">
+        <div class="muestra" style="background:#080808;color:#eee8e3"><b>Fondo oscuro</b>#080808</div>
+        <div class="muestra" style="background:#141010;color:#eee8e3"><b>Panel oscuro</b>#141010</div>
+        <div class="muestra" style="background:#d3202b;color:#ffffff"><b>Rojo Kratos</b>#d3202b</div>
+        <div class="muestra" style="background:#a4161a;color:#ffffff"><b>Rojo (modo claro)</b>#a4161a</div>
+        <div class="muestra" style="background:#e9e6e3;color:#171313"><b>Fondo claro</b>#e9e6e3</div>
+        <div class="muestra" style="background:#a3acb5;color:#000"><b>Acero (armas)</b>#a3acb5</div>
+      </div>
+
+      <h3>Tipografías</h3>
+      <p>Uso una sola tipografía en toda la web: <strong>Cinzel</strong>, de Google Fonts, inspirada en las inscripciones romanas grabadas en piedra, que encaja con la ambientación mitológica del juego. Al principio usaba la fuente del sistema para el texto normal, pero mezclar dos tipos de letra hacía que la web pareciera menos uniforme, así que decidí usar Cinzel también en los párrafos, los formularios, el buscador y las tarjetas. Como Cinzel es ancha y solo tiene mayúsculas y versalitas, aumenté un poco el interlineado y el espaciado entre letras para que se lea bien. Si Cinzel no carga, el navegador usa Georgia, que también tiene serifa.</p>
+
+      <h3>Imágenes y ambientación</h3>
+      <p>Debajo del menú cada página tiene una portada con una imagen del juego y un degradado negro encima para que el texto blanco se lea bien. En móvil el degradado va de arriba abajo y desde tableta va de izquierda a derecha, así el texto queda sobre la parte oscura y a la derecha se ve la imagen. En el catálogo y en "Añadir entrada" sale la cara de Kratos con la pintura roja, y en este documento Kratos con las Espadas del Caos. El pie de página y el panel del buscador usan otra imagen del juego muy oscurecida, como si fuera piedra. Detrás de todo hay una foto del lago helado en blanco y negro, muy oscurecida y fija, para dar ambiente sin quitar protagonismo a las tarjetas, que son opacas.</p>
+      <p>El logo de God of War sustituye al texto en la cabecera y su aro rojo es el icono de la pestaña. La cabecera se queda fija arriba al hacer scroll y tiene una línea roja debajo. El menú usa mayúsculas y pone un rombo rojo delante de la página actual. En móvil el botón del menú es una hamburguesa de trazos de sangre que se convierte en una X roja al abrirlo, y el botón del modo oscuro enseña la omega del logo (roja en oscuro y negra en claro). Al pasar el ratón por una tarjeta o un botón aparece un resplandor rojo, como una runa que se activa. Las tarjetas son verticales (4:5): por delante solo llevan la imagen, el nombre y un pequeño icono de girar en la esquina, y por detrás la información. Las imágenes están encuadradas un poco hacia arriba para no cortar las caras; en las que la versión pequeña era apaisada y se cortaba mal (el hacha, Baldur, Mimir...) uso la versión vertical de <code>img/grande/</code>. En la ficha emergente se ve siempre la versión completa, sin recortar. Si una entrada no tiene imagen o la imagen no carga, sale un icono de su categoría dibujado con SVG, para que todas las tarjetas tengan la misma altura. El formulario de "Añadir entrada" ocupa todo el ancho, sin imágenes al lado, para que se vea limpio.</p>
+    </section>
+
+    <!-- ===== 3. TABLA DE FUNCIONALIDADES ===== -->
+    <section>
+      <h2>3. Tabla de funcionalidades</h2>
+      <div class="tabla-caja">
+        <table>
+          <thead>
+            <tr><th>Funcionalidad</th><th>Qué hace</th><th>Evento</th><th>Funciones que usa</th><th>Qué cambia en la página</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Generar tarjetas</td><td>Crea una tarjeta por cada objeto del array, más las que ha añadido la persona</td><td>Carga de la página</td><td><code>pintarCatalogo</code>, <code>obtenerTodas</code>, <code>crearTarjeta</code>, <code>crearElemento</code>, <code>crearBoton</code></td><td>Aparecen las tarjetas en la rejilla, una detrás de otra</td></tr>
+            <tr><td>Girar tarjeta</td><td>Por delante solo se ve la imagen y el nombre; al girarla aparecen los datos y los botones. Con ratón gira al pasar por encima, con teclado al llegar a sus botones y en el móvil al tocarla</td><td><code>click</code> (y <code>:hover</code> en CSS)</td><td><code>crearTarjeta</code>, <code>matchMedia</code></td><td>Clase <code>girada</code> en la tarjeta y giro 3D con <code>rotateY</code></td></tr>
+            <tr><td>Imagen que no carga</td><td>Si falta la imagen de una tarjeta, pone el icono de su categoría</td><td><code>error</code></td><td><code>crearMarcador</code></td><td>La imagen se cambia por el icono</td></tr>
+            <tr><td>Buscador</td><td>Filtra mientras escribo, sin tener en cuenta tildes ni mayúsculas</td><td><code>input</code></td><td><code>filtrarEntradas</code>, <code>normalizar</code></td><td>Se redibujan las tarjetas y el resumen</td></tr>
+            <tr><td>Filtro y orden</td><td>Filtra por categoría (con unas "píldoras" que por dentro son botones de radio), ordena por nombre, poder o peligro y permite ver solo favoritos (con un interruptor)</td><td><code>change</code></td><td><code>filtrarEntradas</code>, <code>ordenarEntradas</code></td><td>Cambia la lista y se anima la aparición</td></tr>
+            <tr><td>Limpiar filtros</td><td>Deja el buscador, la categoría, el orden y la casilla como al principio</td><td><code>click</code></td><td><code>pintarCatalogo</code></td><td>Vuelven a salir todas las tarjetas y el foco va al buscador</td></tr>
+            <tr><td>Favoritos</td><td>Marca o desmarca una entrada y lo recuerda</td><td><code>click</code> (delegación de eventos)</td><td><code>alternarFavorito</code>, <code>guardarStorage</code></td><td>El botón cambia de ★/☆, <code>aria-pressed</code> y animación pop</td></tr>
+            <tr><td>Ver ficha</td><td>Abre una ventana con todos los datos</td><td><code>click</code></td><td><code>abrirFicha</code>, <code>dibujarPeligro</code>, <code>rutaImagen</code></td><td>Se abre el <code>&lt;dialog&gt;</code> con la imagen grande</td></tr>
+            <tr><td>Resumen</td><td>Cuenta resultados y calcula el poder medio</td><td>Al filtrar</td><td><code>calcularMedia</code></td><td>Cambia el texto con <code>aria-live</code></td></tr>
+            <tr><td>Modo oscuro</td><td>Cambia entre oscuro y claro y lo recuerda</td><td><code>click</code></td><td><code>aplicarTema</code>, <code>iniciarTema</code></td><td>Clase <code>oscuro</code> en el body y <code>aria-pressed</code></td></tr>
+            <tr><td>Menú móvil</td><td>Abre y cierra el menú (también con Escape)</td><td><code>click</code>, <code>keydown</code></td><td><code>iniciarMenu</code></td><td>Clase <code>abierto</code> y <code>aria-expanded</code></td></tr>
+            <tr><td>Formulario validado</td><td>Comprueba cada campo y muestra el error junto a él; si todo es correcto guarda la entrada</td><td><code>submit</code>, <code>change</code>, <code>input</code></td><td><code>validarCampo</code>, <code>mostrarError</code>, <code>avisar</code>, <code>iniciarFormulario</code></td><td>Mensajes de error, <code>aria-invalid</code>, foco en el primer campo con error, mensaje de éxito y lista "Mis entradas"</td></tr>
+            <tr><td>Contador de caracteres</td><td>Cuenta las letras de la descripción mientras escribo</td><td><code>input</code></td><td><code>iniciarFormulario</code></td><td>Cambia el número de "Llevas X"</td></tr>
+            <tr><td>Editar entradas propias</td><td>Carga una entrada en el formulario para cambiarla (desde "Mis entradas" o desde el botón Editar de su tarjeta, que abre <code>anotar.html?editar=id</code>) y guarda los cambios o cancela</td><td><code>click</code>, <code>submit</code></td><td><code>empezarEdicion</code>, <code>terminarEdicion</code>, <code>guardarStorage</code></td><td>El formulario se rellena, el botón pasa a "Guardar cambios" y la tarjeta se actualiza en el catálogo</td></tr>
+            <tr><td>Borrar entradas propias</td><td>Quita una entrada de "Mis entradas" y también de favoritos</td><td><code>click</code> (delegación de eventos)</td><td><code>pintarPropias</code>, <code>leerStorage</code>, <code>guardarStorage</code></td><td>Desaparece de la lista y del catálogo</td></tr>
+            <tr><td>Subir imagen en el formulario</td><td>Permite elegir una imagen (opcional), la recorta con la forma de la tarjeta (4:5) con un <code>canvas</code>, la reduce a 480×600 (si sobra de alto, quita más de abajo, porque las caras suelen estar arriba) y la guarda con la entrada</td><td><code>change</code>, <code>click</code></td><td><code>prepararImagen</code>, <code>quitarImagen</code>, <code>rutaImagen</code>, <code>validarCampo</code></td><td>Vista previa de la imagen y miniatura en "Mis entradas"; la tarjeta y la ficha la enseñan en el catálogo</td></tr>
+            <tr><td>Easter egg (modo espartano)</td><td>Con el código Konami (↑ ↑ ↓ ↓ ← → ← → B A) en el teclado, o pulsando las teclas del panel "Modo espartano" del pie, la página arde, tiembla, suben brasas, sale "¡ESPARTA!" y suena un grito; se quita solo a los 7 segundos o con Escape</td><td><code>keydown</code>, <code>click</code></td><td><code>iniciarEasterEgg</code>, <code>crearPanelCodigo</code>, <code>procesarTecla</code>, <code>encender</code>, <code>apagar</code>, <code>crearBrasas</code>, <code>reproducirGrito</code></td><td>Las teclas acertadas se encienden en rojo (y el panel tiembla si fallo), clase <code>espartano</code> en el body y una capa decorativa creada con <code>createElement</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 4. PROBLEMAS ===== -->
+    <section>
+      <h2>4. Problemas y errores que me encontré y cómo los resolví</h2>
+      <p><strong>Cada letra del buscador hacía parpadear las tarjetas.</strong> Al redibujar la rejilla se repetía la animación de aparición. Lo resolví añadiendo un parámetro <code>animar</code> a <code>pintarCatalogo</code>: solo animo al cargar y al cambiar filtros, no al escribir.</p>
+      <p><strong>Al marcar un favorito se perdía el foco del teclado.</strong> Como la rejilla se vuelve a crear entera, el botón que había pulsado desaparecía. Después de redibujar busco el botón nuevo con su <code>data-id</code> y le devuelvo el foco.</p>
+      <p><strong>Los botones de las tarjetas no respondían.</strong> Al principio ponía un <code>addEventListener</code> a cada botón, pero las tarjetas se crean y se borran continuamente. Lo solucioné con delegación de eventos: un único <code>click</code> en la rejilla y <code>closest('button')</code> para saber cuál se pulsó.</p>
+      <p><strong>La búsqueda no encontraba "Jötunheim" escribiendo "jotunheim".</strong> Creé la función <code>normalizar</code>, que pone todo en minúsculas y quita las tildes con <code>normalize('NFD')</code> y una expresión regular.</p>
+      <p><strong>Seguridad al mostrar lo que escribe la persona.</strong> Si usaba <code>innerHTML</code>, alguien podía escribir código HTML en el formulario y se ejecutaría. Por eso uso siempre <code>textContent</code>.</p>
+      <p><strong>Si <code>localStorage</code> falla o tiene datos rotos, la web podía romperse.</strong> Metí <code>JSON.parse</code> dentro de un <code>try/catch</code> en <code>leerStorage</code> y devuelvo un valor por defecto.</p>
+      <p><strong>Las imágenes subidas llenaban el <code>localStorage</code>.</strong> Una foto del móvil puede pesar varios megas y el navegador deja guardar muy poco. Por eso en <code>prepararImagen</code> la recorto y la reduzco a 480×600 con un <code>canvas</code> y la guardo como JPG. Además, <code>guardarStorage</code> devuelve <code>false</code> si no hay espacio, y en ese caso aviso en vez de decir que se ha guardado.</p>
+      <p><strong>En el panel del modo espartano algunas teclas contaban dos veces.</strong> Si pulsaba Enter o Espacio sobre una tecla del panel, contaba el <code>click</code> del botón y también el <code>keydown</code>. Lo arreglé ignorando en el <code>keydown</code> esas dos teclas cuando el foco está en una tecla del panel.</p>
+      <p><strong>El temblor del panel al fallar solo salía la primera vez.</strong> Si la clase de la animación ya estaba puesta, volver a añadirla no hacía nada. La quito, leo <code>offsetWidth</code> para que el navegador "se entere" y la vuelvo a poner.</p>
+    </section>
+
+    <!-- ===== 5. VERSIÓN 2 ===== -->
+    <section>
+      <h2>5. Qué mejoraría en una versión 2</h2>
+      <p>Cambiaría las imágenes por capturas o dibujos hechos por mí y las ofrecería también en formato WebP para que pesen menos; sobre todo la de la portada, que es muy grande y tarda en cargar. También cargaría los datos desde un archivo JSON con <code>fetch</code> en lugar de tenerlos dentro del script, para separar mejor datos y código. Otra mejora sería añadir un comparador entre dos personajes o armas. Por último, haría un tutorial de bienvenida para quien entra por primera vez.</p>
+    </section>
+
+    <!-- ===== 6. ORIGEN DEL CÓDIGO ===== -->
+    <section>
+      <h2>6. Librerías y origen del código</h2>
+      <p>Imágenes: <em>(aquí escribo de dónde he sacado las imágenes y quién es el autor)</em>.</p>
+      <p>Sonido del grito (<code>audio/grito.mp3</code>): <em>(aquí escribo de dónde lo he sacado)</em>.</p>
+      <p>No uso ninguna librería de JavaScript ni de CSS. Lo único externo es la fuente Cinzel de Google Fonts, que cargo con una etiqueta <code>&lt;link&gt;</code>. Para preparar el proyecto me he apoyado en una herramienta de inteligencia artificial (Claude) y después he leído y probado cada función para poder explicarla. En los comentarios del código explico cómo funciona cada una con mis palabras.</p>
+    </section>
+
+    <!-- ===== 7. CAPTURAS ===== -->
+    <section>
+      <h2>7. Capturas de pantalla</h2>
+      <p>Las capturas están en la carpeta <code>capturas/</code>: el catálogo en móvil (360 px) con el menú cerrado y abierto, en tableta (768 px) y en ordenador (1280 px), la ficha abierta y el formulario mostrando los errores de validación.</p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Proyecto de Diseño de Interfaces Web (2º DAW) · Hecho por Raúl Oliva García.<br>
+      God of War es una marca de Sony Interactive Entertainment; esta web es un trabajo de clase sin ánimo de lucro y los textos son míos.</p>
+      <!-- los iconos no tienen texto, por eso llevan aria-label -->
+      <ul class="redes">
+        <li><a href="https://github.com/raulo9" aria-label="GitHub de Raúl" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/raul-oliva-garcía/" aria-label="LinkedIn de Raúl" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+        <li><a href="https://raulo9.github.io" aria-label="Portfolio de Raúl" title="Portfolio" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="trazo"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.2 4.5 6.5 4.5 10S15 18.8 12 22c-3-3.2-4.5-6.5-4.5-10S9 5.2 12 2z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1126 @@
+/* Nueve Reinos - estilos.css
+   Una sola hoja para las tres páginas. Mobile first: primero el móvil
+   y abajo del todo las media queries de tableta (768px) y escritorio (1280px).
+   La cabecera, la portada y el pie son siempre oscuros; el modo claro/oscuro
+   solo cambia la parte del medio. */
+
+/* ---------- 1. Variables ----------
+   :root es el modo claro. Cuando JS pone la clase "oscuro" en el body
+   se cambian por las de abajo. */
+:root {
+  --fuente-titulo: "Cinzel", Georgia, "Times New Roman", serif;
+
+  --fondo: #e9e6e3;
+  --panel: #ffffff;
+  --panel2: #f3f0ed;
+  --texto: #171313;
+  --suave: #585049;
+  --borde: #cdc6c0;
+  --acento: #a4161a;      /* rojo Kratos */
+  --acento-hover: #c1121f;
+  --acento-texto: #ffffff;
+  --enlace: #a4161a;
+  --foco: #171313;
+  --brillo: rgba(164, 22, 26, .25);
+
+  /* un color para cada categoría */
+  --personaje: #3d3835;
+  --enemigo: #a4161a;
+  --arma: #55626e;
+  --reino: #7a2a2f;
+
+  --radio: 10px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+body.oscuro {
+  --fondo: #080808;
+  --panel: #1d1717;       /* más claro que el fondo, para que paneles y tarjetas se distingan */
+  --panel2: #151111;
+  --texto: #eee8e3;
+  --suave: #b3aba5;
+  --borde: #3e2f2f;
+  --acento: #d3202b;
+  --acento-hover: #ec3a45;
+  --acento-texto: #ffffff;
+  --enlace: #ff7a80;
+  --foco: #ffffff;
+  --brillo: rgba(211, 32, 43, .35);
+
+  --personaje: #e8e1d9;
+  --enemigo: #ff6a70;
+  --arma: #a3acb5;
+  --reino: #e29aa0;
+
+  --sombra: 0 2px 12px rgba(0, 0, 0, .7);
+}
+
+/* ---------- 2. Base ---------- */
+/* rojo en vez del azul del navegador (casillas, selección y toque en el móvil) */
+:root { accent-color: var(--acento); }
+::selection { background: var(--acento); color: #fff; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(211, 32, 43, .35); }
+
+button, input, select, textarea { font-family: inherit; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-titulo);   /* Cinzel para todo */
+  letter-spacing: .02em;
+  line-height: 1.65;
+  transition: background .3s, color .3s;
+}
+body.oscuro {
+  background:
+    radial-gradient(900px 380px at 50% 0, rgba(211, 32, 43, .14), transparent 70%),
+    var(--fondo);
+}
+
+/* Foto del lago helado fija detrás de todo, en gris y muy tapada */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(800px 400px at 50% 0, rgba(164, 22, 26, .12), transparent 70%),
+    linear-gradient(rgba(233, 230, 227, .72), rgba(233, 230, 227, .86)),
+    url("../img/fondo-nieve.jpg") center / cover no-repeat;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+body.oscuro::before {
+  background:
+    radial-gradient(800px 400px at 50% 0, rgba(211, 32, 43, .22), transparent 70%),
+    linear-gradient(rgba(8, 8, 8, .86), rgba(8, 8, 8, .95)),
+    url("../img/fondo-nieve.jpg") center / cover no-repeat;
+}
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: .03em; }
+
+img, svg { max-width: 100%; }
+a { color: var(--enlace); }
+
+/* foco bien visible para quien usa el teclado */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* enlace "Saltar al contenido": escondido hasta que recibe el foco */
+.saltar {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #fff;
+  color: #000;
+  padding: .5rem 1rem;
+  z-index: 100;
+}
+.saltar:focus { left: 0; }
+
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ---------- 3. Cabecera y menú ---------- */
+.cabecera {
+  background: #0a0707;
+  color: #eee8e3;
+  border-bottom: 3px solid var(--acento);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.barra {
+  display: flex;
+  flex-wrap: wrap;           /* en el móvil el menú baja a otra línea */
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .6rem 1rem;
+}
+
+.logo { display: block; line-height: 0; }
+.logo img { height: 36px; width: auto; display: block; }
+
+.logo-portada {
+  display: block;
+  width: min(80%, 380px);
+  height: auto;
+  margin: 0 0 1rem;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .8));
+}
+
+/* en el móvil el menú está escondido hasta que JS le pone "abierto" */
+.menu { display: none; width: 100%; }
+
+/* Hamburguesa de sangre (PNG). Al abrir el menú la escondo y saco una X */
+#btnMenu {
+  position: relative;
+  width: 60px;
+  height: 46px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+}
+#btnMenu:hover { box-shadow: none; transform: none; }
+#btnMenu img {
+  display: block;
+  width: 48px;
+  height: auto;
+  filter: brightness(1.5) saturate(1.2) drop-shadow(0 0 4px rgba(236, 58, 69, .6));
+  transition: transform .2s, opacity .2s;
+}
+#btnMenu:hover img { transform: scale(1.1); }
+#btnMenu[aria-expanded="true"] img { opacity: 0; transform: scale(.6); }
+#btnMenu::after {
+  content: "\2715";   /* ✕ */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--acento-hover);
+  font-size: 1.4rem;
+  text-shadow: 0 0 8px rgba(211, 32, 43, .8);
+  opacity: 0;
+  transform: rotate(-90deg) scale(.6);
+  transition: transform .25s, opacity .2s;
+}
+#btnMenu[aria-expanded="true"]::after { opacity: 1; transform: none; }
+
+.menu.abierto { display: block; animation: desplegar .25s ease-out; }
+@keyframes desplegar { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.menu a {
+  display: block;
+  padding: .65rem .6rem;
+  color: #d9d2cb;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.menu a:hover { color: #fff; background: rgba(211, 32, 43, .18); border-left-color: var(--acento); }
+/* la página en la que estoy lleva un rombo rojo delante */
+.menu a[aria-current="page"] { color: #fff; border-left-color: var(--acento-hover); }
+.menu a[aria-current="page"]::before { content: "\25C6\00a0"; color: var(--acento-hover); font-size: .7em; }
+
+.cabecera a:focus-visible, .cabecera button:focus-visible { outline-color: #fff; }
+
+/* ---------- 4. Botones ---------- */
+.boton {
+  font: inherit;
+  cursor: pointer;
+  padding: .55rem 1rem;
+  border-radius: 6px;
+  border: 2px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+  min-height: 44px;           /* que se pueda tocar bien con el dedo */
+  transition: transform .15s, background .2s, border-color .2s, box-shadow .2s;
+}
+.boton:hover { transform: translateY(-2px); border-color: var(--acento); box-shadow: 0 0 12px var(--brillo); }
+.boton.principal {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-texto);
+  font-weight: bold;
+  letter-spacing: .04em;
+}
+.boton.principal:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
+/* botón pulsado (aria-pressed="true"), por ejemplo un favorito */
+.boton[aria-pressed="true"] { border-color: var(--acento); background: var(--acento); color: var(--acento-texto); }
+
+/* Botón del tema: solo el logo. Negro con borde rojo en oscuro, claro en modo claro */
+#btnTema {
+  background: #0a0707;
+  border-color: var(--acento);
+  padding: .25rem .45rem;
+  min-height: 0;
+  margin-left: auto;          /* en el móvil se va a la derecha, junto a la hamburguesa */
+  margin-right: -.25rem;
+}
+#btnTema[aria-pressed="false"] { background: #e9e6e3; border-color: #e9e6e3; }
+#btnTema img { display: block; height: 20px; width: auto; }
+
+/* ---------- 5. Portada ----------
+   Imagen del juego con un degradado negro encima para que se lea el texto.
+   La imagen va en --foto, así en la tableta solo cambio el degradado. */
+.portada {
+  --foto: url("../img/walppaperjpg.jpg") 70% 30%;
+  position: relative;
+  color: #f4efea;
+  padding: 2.5rem 0 2rem;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .9)),
+    var(--foto) / cover no-repeat;
+  border-bottom: 1px solid #2d2323;
+}
+.portada.diseno { --foto: url("../img/10242.jpg") center 35%; }
+
+.portada h1 {
+  margin: 0 0 .75rem;
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .9);
+}
+/* raya roja debajo del título */
+.portada h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin-top: .7rem;
+  background: var(--acento);
+  box-shadow: 0 0 14px rgba(211, 32, 43, .8);
+}
+.portada p { margin: 0; color: #ddd5ce; max-width: 60ch; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+.portada p + p { margin-top: .6rem; }
+.aviso {
+  display: inline-block;
+  padding: .3rem .7rem;
+  border: 1px solid var(--acento);
+  border-radius: 4px;
+  font-size: .9rem;
+  background: rgba(0, 0, 0, .55);
+}
+
+/* Entrada de la portada: cada cosa baja con un fundido, una detrás de otra,
+   y la raya roja del título crece cuando el título ya está */
+.portada .contenedor > * { animation: entrar .7s ease-out both; }
+.portada .contenedor > :nth-child(2) { animation-delay: .15s; }
+.portada .contenedor > :nth-child(3) { animation-delay: .3s; }
+.portada .contenedor > :nth-child(4) { animation-delay: .45s; }
+@keyframes entrar { from { opacity: 0; transform: translateY(-14px); } }
+
+.portada h1::after { animation: crecer .6s ease-out .5s both; }
+@keyframes crecer { from { width: 0; } }
+
+/* Brasas de la portada: las crea JS con crearBrasas (la misma del modo espartano),
+   pero aquí suben más despacio, menos alto y se apagan antes de llegar arriba */
+.portada { overflow: hidden; }
+.portada .brasas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .75;
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 30%, transparent 90%);
+}
+.portada .brasa {
+  animation-name: subir-portada;
+  background: #ff7a3c;                             /* rojo anaranjado, como chispas de fuego */
+  box-shadow: 0 0 8px 2px rgba(255, 106, 40, .8);
+}
+@keyframes subir-portada {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translate(var(--deriva, 0), -420px); opacity: 0; }
+}
+.portada .contenedor { position: relative; }   /* el texto por encima de las brasas */
+
+main.contenedor { padding-top: 1.5rem; }
+
+/* ---------- 6. Buscador del catálogo ----------
+   Una barra oscura y sencilla: buscador, píldoras de categoría, orden y favoritos */
+/* Usa las variables de color, así cambia con el modo claro/oscuro como el resto de la zona central */
+.controles {
+  color: var(--texto);
+  color-scheme: light;
+  background: var(--panel);
+  border: 2px solid var(--borde);
+  border-left: 4px solid var(--acento);   /* la misma franja roja que el formulario */
+  border-radius: var(--radio);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .8rem;
+  box-shadow: var(--sombra);
+}
+body.oscuro .controles { color-scheme: dark; }   /* listas desplegables oscuras */
+/* móvil: todo a lo ancho, una cosa debajo de otra */
+.controles > * { grid-column: 1 / -1; }
+.controles .interruptor label, .controles > .boton { white-space: nowrap; }
+
+/* para etiquetas que se entienden solas: no se ven, pero el lector de pantalla las lee */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.controles .campo label {
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+.controles input, .controles select {
+  background: var(--fondo);
+  color: var(--texto);
+  border-color: var(--borde);
+}
+.controles input:focus, .controles select:focus { border-color: var(--acento-hover); }
+.controles select option { background: var(--panel); color: var(--texto); }
+.controles select option:checked,
+.controles select option:hover { background: var(--acento); color: #fff; }
+.controles input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px var(--fondo) inset; -webkit-text-fill-color: var(--texto); }
+
+/* "Limpiar filtros": discreto, sin relleno */
+.controles .boton {
+  min-height: 40px;
+  padding: .4rem .9rem;
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .75rem;
+}
+.controles .boton:hover { color: var(--texto); border-color: var(--acento-hover); box-shadow: none; }
+
+/* Buscador con una lupa dibujada dentro */
+.controles .buscar input {
+  min-height: 48px;
+  padding-left: 2.7rem;
+  background: var(--fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ec3a45' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") .95rem center / 18px no-repeat;
+  transition: border-color .2s, box-shadow .2s;
+}
+.controles .buscar input:focus { box-shadow: 0 0 12px rgba(211, 32, 43, .3); }
+
+/* Ordenar: la etiqueta pequeña al lado del desplegable */
+.controles .orden { flex-direction: row; align-items: center; gap: .6rem; }
+.controles .orden label { white-space: nowrap; }
+.controles .orden select { min-height: 40px; padding: .35rem .7rem; font-size: .85rem; }
+
+/* Píldoras de categoría: el radio está escondido y se pinta el span de al lado.
+   En el móvil van en una sola fila que se desliza de lado, para no ocupar tanto */
+.categorias { border: 0; margin: 0; padding: 0; min-width: 0; }
+.chips { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }   /* escondido pero sigue funcionando */
+.controles .chips .chip span {
+  display: inline-block;
+  padding: .35rem .85rem;
+  border: 1px solid var(--borde);
+  border-radius: 99px;
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: .75rem;
+  font-weight: bold;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.controles .chips .chip span:hover { border-color: var(--acento-hover); color: var(--texto); }
+.controles .chips .chip input:checked + span { background: var(--acento); border-color: var(--acento); color: #fff; }
+.chip input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* "Solo favoritos" como interruptor: la bolita (::before) se mueve a la derecha al activarlo */
+.controles .interruptor input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--borde);
+  border-radius: 99px;
+  background: var(--fondo);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.controles .interruptor input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8f8680;
+  transition: transform .2s, background .2s;
+}
+.controles .interruptor input:checked { background: var(--acento); border-color: var(--acento); }
+.controles .interruptor input:checked::before { transform: translateX(18px); background: #fff; }
+.interruptor label { cursor: pointer; }
+.campo { display: flex; flex-direction: column; gap: .3rem; }
+.campo label { font-weight: bold; font-size: .9rem; }
+
+input[type="search"], input[type="text"], input[type="number"],
+select, textarea {
+  font: inherit;
+  padding: .55rem .7rem;
+  border-radius: 6px;
+  border: 2px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 44px;
+  width: 100%;
+}
+input:hover, select:hover, textarea:hover { border-color: var(--suave); }
+textarea { resize: vertical; min-height: 110px; }
+
+.casilla { flex-direction: row; align-items: center; gap: .5rem; }
+.casilla input { width: 22px; height: 22px; accent-color: var(--acento); }
+
+.resumen {
+  margin: 1.2rem 0 .8rem;
+  color: var(--suave);
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding-left: .8rem;
+  border-left: 3px solid var(--acento);
+}
+
+/* Desplegables con mi estilo (solo Chrome y Edge nuevos; en los demás sale el normal) */
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select::picker(select) {
+    background: var(--panel);
+    color: var(--texto);
+    border: 2px solid var(--acento);
+    border-radius: 6px;
+    padding: .25rem;
+  }
+  select option { padding: .5rem .7rem; border-radius: 4px; }
+  select option:hover, select option:focus, select option:checked {
+    background: var(--acento);
+    color: #fff;
+  }
+  select option::checkmark { color: #fff; }
+}
+
+/* ---------- 7. Tarjetas ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* móvil: una columna (minmax para que la tarjeta no se ensanche) */
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+
+/* el color de cada categoría lo guardo en --cat (borde de arriba y etiqueta) */
+.personaje { --cat: var(--personaje); }
+.enemigo   { --cat: var(--enemigo); }
+.arma      { --cat: var(--arma); }
+.reino     { --cat: var(--reino); }
+
+/* Tarjeta que se gira: las dos caras están en la misma celda del grid, una encima de otra.
+   --giro dice cuánto está girada (0 = se ve la imagen, 180deg = se ve la información).
+   Se gira con el ratón encima, con el teclado (al llegar a sus botones) o tocándola en el móvil (clase "girada") */
+.tarjeta {
+  --giro: 0deg;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);   /* las caras no pueden estirar la tarjeta */
+  aspect-ratio: 4 / 5;
+  min-height: 0;                        /* así TODAS miden lo mismo, tengan el texto que tengan */
+}
+.tarjeta.girada, .tarjeta:has(:focus-visible) { --giro: 180deg; }
+/* con ratón y pantalla grande se gira al pasar por encima; en el móvil, al tocarla (lo hace JS) */
+@media (hover: hover) and (min-width: 768px) {
+  .tarjeta:hover { --giro: 180deg; }
+}
+
+.cara {
+  grid-area: 1 / 1;
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--cat);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  backface-visibility: hidden;          /* la cara de atrás no se ve */
+  -webkit-backface-visibility: hidden;
+  transition: transform .6s ease;
+}
+.frente {
+  position: relative;
+  overflow: hidden;   /* solo delante: detrás no, para que la tarjeta crezca si no cabe el texto */
+  background: var(--panel2);
+  transform: perspective(1000px) rotateY(calc(var(--giro) * -1));
+}
+.dorso {
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  box-shadow: 0 8px 22px var(--brillo);
+  transform: perspective(1000px) rotateY(calc(180deg - var(--giro)));
+  pointer-events: none;   /* mientras está de espaldas no se pueden pulsar sus botones sin querer */
+  overflow-y: auto;       /* si algún día no cabe todo, se desplaza por dentro en vez de agrandar la tarjeta */
+  scrollbar-width: thin;
+  scrollbar-color: var(--borde) transparent;
+}
+.tarjeta.girada .dorso, .tarjeta:has(:focus-visible) .dorso { pointer-events: auto; }
+@media (hover: hover) and (min-width: 768px) {
+  .tarjeta:hover .dorso { pointer-events: auto; }
+}
+
+/* delante: la imagen ocupa toda la tarjeta y el nombre va encima, abajo */
+.frente img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* recorta sin deformar */
+  object-position: center 30%;   /* un poco hacia arriba para no cortar caras */
+}
+/* Reinos: para que los paisajes no se vean planos les pongo una viñeta (bordes oscuros)
+   y un poco más de contraste */
+.reino .frente img { filter: contrast(1.12) saturate(1.15) brightness(.95); }
+.reino .frente::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0, 0, 0, .7) 100%);
+  pointer-events: none;
+  z-index: 1;   /* encima de la imagen (con el filter, la imagen se pinta por encima si no) */
+}
+.frente h3, .frente::after { z-index: 2; }   /* el nombre y el icono, encima de la viñeta */
+
+/* iconito de girar en la esquina, para que se sepa que la tarjeta tiene algo detrás */
+.frente::after {
+  content: "";
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--acento-hover);
+  background: rgba(0, 0, 0, .6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-3-6.7'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E") center / 16px no-repeat;
+  box-shadow: 0 0 10px rgba(211, 32, 43, .5);
+}
+.frente h3 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 3rem 1rem 1rem;
+  color: #fff;
+  font-size: 1.15rem;
+  letter-spacing: .06em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
+  background: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent);
+}
+
+/* Tarjetas sin imagen: un icono de la categoría (SVG metido en el CSS) */
+.tarjeta .marcador {
+  height: 100%;
+  background-color: var(--fondo);
+  background-repeat: no-repeat;
+  background-position: center 40%;
+  background-size: 38%;
+}
+.marcador.personaje { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23a8a29e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='22' r='10'/%3E%3Cpath d='M12 54c0-12 9-20 20-20s20 8 20 20z'/%3E%3C/svg%3E"); }
+.marcador.enemigo { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23a8a29e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 8c-12 0-20 8-20 20 0 7 3 11 8 14v8h24v-8c5-3 8-7 8-14 0-12-8-20-20-20z'/%3E%3Ccircle cx='24' cy='28' r='4'/%3E%3Ccircle cx='40' cy='28' r='4'/%3E%3Cpath d='M28 46v6M36 46v6'/%3E%3C/svg%3E"); }
+.marcador.arma { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23a8a29e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 58L42 14'/%3E%3Cpath d='M38 12c10-4 18 2 18 2-1 11-8 17-15 18z'/%3E%3C/svg%3E"); }
+.marcador.reino { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23a8a29e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 52L24 22l10 16 8-12 16 26z'/%3E%3Cpath d='M24 22l-5 9 5-3 5 4'/%3E%3C/svg%3E"); }
+
+.tarjeta p { margin: 0; }
+.etiqueta {
+  color: var(--cat);
+  font-size: .78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.tarjeta .dato { color: var(--suave); font-size: .85rem; }
+.dorso > * { flex-shrink: 0; }   /* si falta sitio, lo único que se encoge es la descripción */
+/* la descripción se corta a las 5 líneas con "…" (entera se lee en "Ver ficha");
+   el hueco que sobre va encima de "Poder", así los botones quedan abajo del todo */
+.tarjeta .descripcion {
+  flex: 0 1 auto;
+  font-size: .9rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+  min-height: 4.5em;   /* como mínimo se ven 3 líneas */
+}
+.tarjeta .descripcion + .dato { margin-top: auto; }
+
+/* En tableta las tarjetas son estrechas: la parte de atrás va más apretada */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .dorso { padding: .85rem; gap: .4rem; }
+  .tarjeta .dato { font-size: .78rem; }
+  .tarjeta .descripcion { font-size: .82rem; -webkit-line-clamp: 4; line-clamp: 4; }
+  .acciones { gap: .35rem; }
+  .acciones .boton { min-height: 36px; padding: .3rem .35rem; font-size: .7rem; }
+}
+
+/* barra de poder: el ancho lo pone JS */
+.barra-poder {
+  height: 10px;
+  background: var(--borde);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.barra-poder span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #6b0d13, var(--acento-hover));
+  border-radius: 99px;
+}
+.peligro { color: var(--acento-hover); letter-spacing: .1em; }
+body.oscuro .peligro { color: var(--enemigo); }
+
+.acciones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .4rem; }
+.acciones .boton { flex: 1; min-width: 0; padding: .4rem .5rem; font-size: .8rem; white-space: nowrap; }   /* siempre en una línea */
+/* "Editar" es un enlace, pero lo pongo con pinta de botón */
+a.boton { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+/* cabecera de la parte de atrás: categoría a la izquierda y "Editar" (si es tuya) a la derecha */
+.dorso-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.dorso .editar {
+  color: var(--acento-hover);
+  font-size: .75rem;
+  font-weight: bold;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dorso .editar:hover { text-decoration: underline; }
+#cancelarEdicion { margin-top: .6rem; width: 100%; }
+.lista-propias .boton { flex: none; }
+
+.vacio {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--borde);
+  border-radius: var(--radio);
+  color: var(--suave);
+}
+
+/* ---------- 8. Animaciones que activa JS ---------- */
+.tarjeta.aparece { animation: aparece .5s ease both; }
+@keyframes aparece {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fav.pop { animation: pop .35s ease; }
+@keyframes pop { 50% { transform: scale(1.25); } }
+
+/* si la persona tiene "reducir movimiento" activado, fuera animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- 9. Ficha (dialog) ---------- */
+dialog {
+  width: min(92vw, 520px);
+  border: 2px solid var(--acento);
+  border-radius: var(--radio);
+  background: var(--panel);
+  color: var(--texto);
+  padding: 1.25rem;
+  box-shadow: 0 0 40px var(--brillo);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .8); }
+dialog h2 { margin-top: 0; }
+dialog img {
+  display: block;
+  width: 100%;
+  height: auto;            /* aquí se ve entera, sin recortar */
+  max-height: 55vh;
+  object-fit: contain;
+  background: var(--panel2);
+  border-radius: 6px;
+  border: 1px solid var(--borde);
+  margin-bottom: 1rem;
+}
+dialog img[hidden] { display: none; }
+dialog dl { margin: 0 0 1rem; }
+dialog dt { font-weight: bold; margin-top: .5rem; }
+dialog dd { margin: 0; color: var(--suave); }
+
+/* ---------- 10. Formulario ---------- */
+.formulario {
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--acento);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 1.5rem;
+}
+.campo .ayuda { font-size: .85rem; color: var(--suave); }
+
+.error {
+  color: var(--enemigo);
+  font-size: .9rem;
+  font-weight: bold;
+  min-height: 1.2em;
+  margin: 0;
+}
+/* campo con error (aria-invalid lo pone JS) */
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--enemigo); }
+
+.mensaje-ok {
+  padding: .75rem 1rem;
+  border-left: 5px solid var(--acento);
+  background: var(--panel);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.lista-propias { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .6rem; }
+.lista-propias li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: .6rem .9rem;
+}
+
+/* ---------- 11. Documento de diseño ---------- */
+.documento { padding: 1.5rem 1rem 2rem; }
+.documento section { margin-bottom: 2rem; }
+.documento h2 { border-bottom: 2px solid var(--acento); padding-bottom: .3rem; }
+
+/* en el móvil la tabla se mueve por dentro y la página no tiene scroll lateral */
+.tabla-caja { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; background: var(--panel); }
+th, td { padding: .6rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); font-size: .92rem; }
+th { background: var(--acento); color: var(--acento-texto); }
+
+.paleta { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .75rem; }
+.muestra { border-radius: 8px; padding: .75rem; border: 1px solid var(--borde); font-size: .85rem; }
+.muestra b { display: block; }
+
+.wireframes { display: grid; gap: 1rem; }
+.wire {
+  border: 2px dashed var(--suave);
+  border-radius: 8px;
+  padding: .75rem;
+  display: grid;
+  gap: .4rem;
+  font-size: .8rem;
+  background: var(--panel);
+}
+.wire div { border: 1px solid var(--suave); padding: .4rem; text-align: center; border-radius: 4px; }
+.wire .fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; border: 0; padding: 0; }
+
+/* ---------- 12. Pie de página ---------- */
+.pie {
+  color: #b9b0a9;
+  border-top: 3px solid var(--acento);
+  padding: 1.5rem 0;
+  font-size: .9rem;
+  background:
+    linear-gradient(rgba(8, 6, 6, .9), rgba(8, 6, 6, .96)),
+    url("../img/portada-batalla.jpg") center bottom / cover no-repeat;
+}
+.pie a { color: #ff9ea3; }
+.pie .contenedor { display: grid; gap: .75rem; }
+.pie p { margin: 0; }
+
+/* iconos de redes: cuadrados con borde rojo que se rellenan al pasar el ratón */
+.pie .redes { list-style: none; padding: 0; margin: 0; display: flex; gap: .6rem; flex-wrap: wrap; }
+.pie .redes a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--acento);
+  border-radius: 6px;
+  color: #eee8e3;
+  transition: transform .15s, background .2s, box-shadow .2s;
+}
+.pie .redes a:hover, .pie .redes a:focus-visible {
+  background: var(--acento);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 0 14px var(--brillo);
+}
+.pie .redes svg { width: 22px; height: 22px; fill: currentColor; }
+.pie .redes svg.trazo { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* ---------- TABLETA (768px o más) ---------- */
+@media (min-width: 768px) {
+  /* portada más alta y el degradado de izquierda (oscuro) a derecha (se ve la foto) */
+  .portada {
+    padding: 4.5rem 0 4rem;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .7) 45%, rgba(0, 0, 0, .1) 100%),
+      var(--foto) / cover no-repeat;
+  }
+  .portada h1 { font-size: 2.8rem; }
+
+  /* tableta: buscador | limpiar, las píldoras debajo y luego orden | favoritos */
+  .controles .buscar { grid-column: 1; grid-row: 1; }
+  .controles > .boton { grid-column: 2; grid-row: 1; }
+  .controles .orden { grid-column: 1; }
+  .controles .interruptor { grid-column: 2; }
+  .chips { flex-wrap: wrap; overflow: visible; }
+
+  .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .formulario { grid-template-columns: 1fr 1fr; }
+  .formulario .campo.ancho { grid-column: 1 / -1; }
+  .wireframes { grid-template-columns: 1fr 1fr; }
+  .pie .contenedor { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+/* ---------- ESCRITORIO (1280px o más) ---------- */
+@media (min-width: 1280px) {
+  .logo img { height: 46px; }
+  .logo-portada { width: 440px; }
+
+  /* el menú se ve siempre y la hamburguesa sobra */
+  #btnMenu { display: none; }
+  .menu { display: block; width: auto; order: 2; margin-left: auto; margin-right: .5rem; }
+  #btnTema { order: 3; margin-left: 0; margin-right: 0; }   /* el tema a la derecha del todo */
+  .menu ul { flex-direction: row; }
+  .menu a { border-left: 0; border-bottom: 3px solid transparent; padding: .6rem .9rem; }
+  .menu a:hover { border-left-color: transparent; border-bottom-color: var(--acento); }
+  .menu a[aria-current="page"] { border-bottom-color: var(--acento-hover); }
+
+  .portada { min-height: 380px; display: flex; align-items: center; }
+
+  /* escritorio, dos filas: buscador | orden | limpiar  y  píldoras | favoritos */
+  .controles { grid-template-columns: 1fr auto auto; column-gap: 1rem; }
+  .controles .orden { grid-column: 2; grid-row: 1; }
+  .controles > .boton { grid-column: 3; grid-row: 1; }
+  .controles .categorias { grid-column: 1 / 3; grid-row: 2; }
+  .controles .interruptor { grid-column: 3; grid-row: 2; justify-self: end; }
+  .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+
+/* ---------- EASTER EGG: MODO ESPARTANO ----------
+   JS pone la clase "espartano" al body y mete una capa con llamas, brasas y texto.
+   La capa no se puede pulsar y los lectores de pantalla la ignoran. */
+.fuego-capa {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* resplandor rojo que late */
+.fuego-capa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 110%, rgba(211, 32, 43, .55), transparent 60%),
+              radial-gradient(ellipse at center, transparent 45%, rgba(125, 15, 22, .55) 100%);
+  animation: latido 1s ease-in-out infinite alternate;
+}
+@keyframes latido { from { opacity: .55; } to { opacity: 1; } }
+
+.llamas {
+  position: absolute;
+  left: -2vw;
+  right: -2vw;
+  bottom: -30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  filter: blur(5px);
+  mix-blend-mode: screen;
+}
+.llama {
+  flex: 1;
+  height: var(--alto, 150px);
+  margin: 0 -1.2vw;
+  border-radius: 50% 50% 30% 30% / 90% 90% 10% 10%;
+  background: linear-gradient(0deg, #ff5c4d 0%, #d3202b 35%, rgba(125, 15, 22, .7) 70%, transparent 100%);
+  transform-origin: 50% 100%;
+  animation: llama .8s ease-in-out infinite alternate;
+}
+@keyframes llama {
+  from { transform: scaleY(.75) scaleX(1.1) skewX(-6deg); opacity: .8; }
+  to   { transform: scaleY(1.15) scaleX(.85) skewX(6deg);  opacity: 1; }
+}
+
+.brasa {
+  position: absolute;
+  bottom: -10px;
+  width: var(--tam, 4px);
+  height: var(--tam, 4px);
+  border-radius: 50%;
+  background: #ff6a5c;
+  box-shadow: 0 0 8px 2px rgba(255, 70, 60, .8);
+  opacity: 0;
+  animation: subir 4s ease-in infinite;
+}
+@keyframes subir {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translate(var(--deriva, 0), -105vh); opacity: 0; }
+}
+
+/* "¡ESPARTA!" entra grande, golpea y se va */
+.grito-texto {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 12vw, 10rem);
+  white-space: nowrap;
+  letter-spacing: .08em;
+  color: #d3202b;
+  text-shadow: 0 0 25px rgba(211, 32, 43, .9), 0 6px 0 #4a0508;
+  transform: translate(-50%, -50%);
+  animation: golpe 3.2s ease-out forwards;
+}
+@keyframes golpe {
+  0%   { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
+  12%  { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+  18%  { transform: translate(-50%, -50%) scale(1.08); }
+  70%  { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1);   opacity: 0; }
+}
+
+/* la página tiembla mientras dura */
+body.espartano .contenedor { animation: temblor .12s linear infinite; }
+@keyframes temblor {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2px, 1px); }
+  50%  { transform: translate(2px, -1px); }
+  75%  { transform: translate(-1px, -2px); }
+  100% { transform: translate(1px, 2px); }
+}
+
+/* el * de arriba no llega a los ::before, por eso lo quito aquí a mano */
+@media (prefers-reduced-motion: reduce) {
+  .fuego-capa::before, .portada h1::after { animation: none; }
+  .portada .brasas { display: none; }
+  .grito-texto { opacity: .9; }
+}
+
+
+/* ---------- Imagen del formulario ---------- */
+input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;          /* en el móvil el texto "Ningún archivo..." se salía */
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: .5rem;
+  background: var(--panel2);
+  color: var(--texto);
+  border: 2px dashed var(--borde);
+  border-radius: 6px;
+  font: inherit;
+}
+input[type="file"]::file-selector-button {
+  margin-right: .8rem;
+  padding: .5rem 1rem;
+  background: var(--acento);
+  color: var(--acento-texto);
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--fuente-titulo);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+input[type="file"]:hover { border-color: var(--acento); }
+/* en móvil no cabe el botón y el texto "Ningún archivo seleccionado": dejo solo el botón
+   (cuando se elige una imagen ya sale la vista previa debajo) */
+@media (max-width: 479px) {
+  input[type="file"] { color: transparent; }
+  input[type="file"]::file-selector-button { padding: .5rem .8rem; font-size: .8rem; }
+}
+input[type="file"][aria-invalid="true"] { border-color: var(--enemigo); }
+
+.vista-previa { margin-top: .8rem; display: grid; gap: .6rem; justify-items: start; }
+.vista-previa[hidden] { display: none; }
+.vista-previa img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  aspect-ratio: 4 / 5;   /* igual que la tarjeta, así se ve cómo va a quedar */
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--borde);
+}
+.lista-propias img { width: 48px; height: 60px; object-fit: cover; border-radius: 4px; flex: none; }
+.lista-propias li span { flex: 1; }
+
+/* ---------- Panel del código secreto (en el pie) ----------
+   Una tecla por paso; se encienden en rojo según se aciertan */
+.codigo { margin-top: 1.2rem; }
+.codigo-titulo {
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #9d948d;
+}
+.codigo-teclas { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tecla {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #120d0d;
+  color: #8f8680;
+  border: 2px solid #3a2a2a;
+  border-bottom-width: 4px;   /* para que parezca una tecla con relieve */
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: color .15s, background .15s, border-color .15s, box-shadow .15s, transform .1s;
+}
+.tecla:hover { color: #eee8e3; border-color: #6b2226; }
+.tecla:active { transform: translateY(2px); }
+.tecla.encendida {
+  color: #fff;
+  background: var(--acento);
+  border-color: var(--acento-hover);
+  box-shadow: 0 0 14px rgba(236, 58, 69, .85);
+}
+.codigo.fallo .codigo-teclas { animation: temblor-panel .3s; }
+@keyframes temblor-panel {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.codigo.completo .tecla { animation: destello .4s ease-in-out 3; }
+@keyframes destello { 50% { background: #fff; color: var(--acento); } }
+
+.boton[hidden] { display: none; }

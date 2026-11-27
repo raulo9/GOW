@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Añadir entrada · Nueve Reinos</title>
+  <meta name="description" content="Formulario para añadir tus propias entradas a la guía de God of War (2018).">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="oscuro">
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- igual que en index, solo cambia el aria-current -->
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="logo" href="index.html"><img src="img/logo.png" alt="God of War · Nueve Reinos, inicio" width="800" height="174"></a>
+      <button class="boton" id="btnTema" type="button" aria-pressed="true" aria-label="Modo oscuro activado"><img src="img/modo-oscuro.png" alt="" width="245" height="193"></button>
+      <button class="boton" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><img src="img/hamburguesa.png" alt="" width="1438" height="745"></button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Catálogo</a></li>
+          <li><a href="anotar.html" aria-current="page">Añadir entrada</a></li>
+          <li><a href="diseno.html">Documento de diseño</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PORTADA ===== -->
+  <section class="portada">
+    <div class="contenedor">
+      <h1>Añade tu propia entrada</h1>
+      <p>Si falta algo en la guía, apúntalo aquí. Se guarda en tu navegador y aparece en el catálogo con tus demás entradas.</p>
+    </div>
+  </section>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- aquí salen los avisos (guardado, editando...) -->
+    <div id="mensajeOk" aria-live="polite"></div>
+
+    <!-- novalidate: los errores los saco yo con JS -->
+    <form class="formulario" id="formulario" novalidate>
+
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="40" aria-describedby="error-nombre" autocomplete="off">
+        <p class="error" id="error-nombre"></p>
+      </div>
+
+      <div class="campo">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" aria-describedby="error-categoria">
+          <option value="">Elige una…</option>
+          <option value="Personaje">Personaje</option>
+          <option value="Enemigo">Enemigo</option>
+          <option value="Arma">Arma</option>
+          <option value="Reino">Reino</option>
+        </select>
+        <p class="error" id="error-categoria"></p>
+      </div>
+
+      <div class="campo">
+        <label for="reino">Reino donde aparece</label>
+        <select id="reino" name="reino" aria-describedby="error-reino">
+          <option value="">Elige uno…</option>
+          <option>Midgard</option>
+          <option>Alfheim</option>
+          <option>Helheim</option>
+          <option>Niflheim</option>
+          <option>Muspelheim</option>
+          <option>Jötunheim</option>
+          <option>Varios reinos</option>
+        </select>
+        <p class="error" id="error-reino"></p>
+      </div>
+
+      <div class="campo">
+        <label for="poder">Poder (1 a 100)</label>
+        <input type="number" id="poder" name="poder" inputmode="numeric" aria-describedby="error-poder">
+        <p class="error" id="error-poder"></p>
+      </div>
+
+      <div class="campo">
+        <label for="peligro">Peligro (1 a 5)</label>
+        <input type="number" id="peligro" name="peligro" inputmode="numeric" aria-describedby="error-peligro">
+        <p class="error" id="error-peligro"></p>
+      </div>
+
+      <div class="campo ancho">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" maxlength="200" aria-describedby="ayuda-descripcion error-descripcion"></textarea>
+        <p class="ayuda" id="ayuda-descripcion">Entre 20 y 200 caracteres. Llevas <span id="contador">0</span>.</p>
+        <p class="error" id="error-descripcion"></p>
+      </div>
+
+      <div class="campo ancho">
+        <label for="imagen">Imagen (opcional)</label>
+        <input type="file" id="imagen" name="imagen" accept="image/png, image/jpeg, image/webp" aria-describedby="ayuda-imagen error-imagen">
+        <p class="ayuda" id="ayuda-imagen">PNG, JPG o WebP. La recorto con la forma de la tarjeta y se guarda en tu navegador.</p>
+        <p class="error" id="error-imagen"></p>
+        <!-- vista previa, sale al elegir una imagen -->
+        <div class="vista-previa" id="vistaPrevia" hidden>
+          <img id="previa" alt="Vista previa de la imagen elegida" width="480" height="600">
+          <button class="boton" type="button" id="quitarImagen">Quitar imagen</button>
+        </div>
+      </div>
+
+      <div class="campo ancho">
+        <button class="boton principal" type="submit" id="btnGuardar">Guardar entrada</button>
+        <!-- solo sale al editar -->
+        <button class="boton" type="button" id="cancelarEdicion" hidden>Cancelar edición</button>
+      </div>
+    </form>
+
+    <h2>Mis entradas</h2>
+    <ul class="lista-propias" id="listaPropias"></ul>
+    <p class="vacio" id="sinPropias">Todavía no has añadido ninguna entrada.</p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Proyecto de Diseño de Interfaces Web (2º DAW) · Hecho por Raúl Oliva García.<br>
+      God of War es una marca de Sony Interactive Entertainment; esta web es un trabajo de clase sin ánimo de lucro y los textos son míos.</p>
+      <!-- los iconos no tienen texto, por eso llevan aria-label -->
+      <ul class="redes">
+        <li><a href="https://github.com/raulo9" aria-label="GitHub de Raúl" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/raul-oliva-garcía/" aria-label="LinkedIn de Raúl" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+        <li><a href="https://raulo9.github.io" aria-label="Portfolio de Raúl" title="Portfolio" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="trazo"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.2 4.5 6.5 4.5 10S15 18.8 12 22c-3-3.2-4.5-6.5-4.5-10S9 5.2 12 2z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
