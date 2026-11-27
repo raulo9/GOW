@@ -65,6 +65,7 @@ button, input, select, textarea { font-family: inherit; }
 
 body {
   margin: 0;
+  overflow-x: clip;   /* red de seguridad: nada puede hacer que la página se desplace de lado */
   background: var(--fondo);
   color: var(--texto);
   font-family: var(--fuente-titulo);   /* Cinzel para todo */
@@ -425,7 +426,8 @@ body.oscuro .controles { color-scheme: dark; }   /* listas desplegables oscuras 
    En el móvil van en una sola fila que se desliza de lado, para no ocupar tanto */
 .categorias { border: 0; margin: 0; padding: 0; min-width: 0; }
 .chips { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
-.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }   /* escondido pero sigue funcionando */
+.chip { position: relative; }   /* el radio escondido se coloca dentro de su píldora (si no, estiraba la página en el móvil) */
+.chip input { position: absolute; top: 0; left: 0; opacity: 0; width: 1px; height: 1px; }   /* escondido pero sigue funcionando */
 .controles .chips .chip span {
   display: inline-block;
   padding: .35rem .85rem;
