@@ -7,21 +7,21 @@
   <title>Nueve Reinos · Guía de God of War (2018)</title>
   <meta name="description" content="Guía interactiva de personajes, enemigos, armas y reinos de God of War (2018) con buscador, filtros y favoritos.">
   <!-- el aro rojo del logo, recortado -->
-  <link rel="icon" type="image/png" href="img/favicon.png">
-  <!-- fuente Cinzel de Google Fonts (si no carga, sale Georgia) -->
+  <link rel="icon" type="image/png" href="img/modo-oscuro.png">
+  <!-- fuente cinzel de google fonts (si no carga, sale georgia) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
-  <!-- defer: el JS se ejecuta cuando el HTML ya está cargado -->
+  <!-- defer: el js se ejecuta cuando el html ya está cargado -->
   <script src="js/main.js" defer></script>
 </head>
-<!-- empieza en oscuro; JS lo quita si se eligió el modo claro -->
+<!-- empieza en oscuro; js lo quita si se eligió el modo claro -->
 <body class="oscuro">
 
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- ===== CABECERA ===== -->
+  <!-- cabecera -->
   <header class="cabecera">
     <div class="contenedor barra">
       <a class="logo" href="index.html"><img src="img/logo.png" alt="God of War · Nueve Reinos, inicio" width="800" height="174"></a>
@@ -42,7 +42,7 @@
     </div>
   </header>
 
-  <!-- ===== PORTADA ===== -->
+  <!-- portada -->
   <section class="portada">
     <div class="contenedor">
       <img class="logo-portada" src="img/logo.png" alt="God of War" width="800" height="174">
@@ -54,7 +54,7 @@
 
   <main id="contenido" class="contenedor">
 
-    <!-- ===== BUSCADOR Y FILTROS ===== -->
+    <!-- buscador y filtros -->
     <!-- no envía nada, solo agrupa los controles -->
     <form class="controles" id="controles" role="search" aria-label="Buscar en la guía">
       <div class="campo buscar">
@@ -62,7 +62,7 @@
         <input type="search" id="buscador" placeholder="Kratos, hacha, hielo…" autocomplete="off">
       </div>
 
-      <!-- Categorías como "píldoras": por dentro son radios, así se pueden usar con el teclado (flechas) -->
+      <!-- categorías como "píldoras": por dentro son radios, así se pueden usar con el teclado (flechas) -->
       <fieldset class="campo categorias" id="filtroCategoria">
         <legend class="oculto">Categoría</legend>
         <div class="chips">
@@ -95,24 +95,24 @@
     <!-- aria-live: el lector de pantalla lo lee cuando cambia -->
     <p class="resumen" id="resumen" aria-live="polite"></p>
 
-    <!-- aquí van las tarjetas que crea JS -->
+    <!-- aquí van las tarjetas que crea js -->
     <div class="rejilla" id="rejilla"></div>
 
     <p class="vacio" id="vacio" hidden>No hay resultados. Prueba con otra búsqueda o limpia los filtros.</p>
   </main>
 
-  <!-- ===== FICHA (ventana emergente) ===== -->
+  <!-- ficha (ventana emergente) -->
   <dialog id="ficha" aria-labelledby="fichaTitulo">
     <img id="fichaImagen" alt="" hidden>
     <h2 id="fichaTitulo"></h2>
     <dl id="fichaDatos"></dl>
-    <!-- method="dialog" la cierra sin JS -->
+    <!-- method="dialog" la cierra sin js -->
     <form method="dialog">
       <button class="boton principal">Cerrar</button>
     </form>
   </dialog>
 
-  <!-- ===== PIE DE PÁGINA ===== -->
+  <!-- pie de página -->
   <footer class="pie">
     <div class="contenedor">
       <p>Proyecto de Diseño de Interfaces Web (2º DAW) · Hecho por Raúl Oliva García.<br>

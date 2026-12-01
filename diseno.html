@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documento de diseño · Nueve Reinos</title>
   <meta name="description" content="Documento de diseño del proyecto Nueve Reinos: idea, decisiones, funcionalidades, problemas y mejoras.">
-  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="icon" type="image/png" href="img/modo-oscuro.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap">
@@ -31,7 +31,7 @@
     </div>
   </header>
 
-  <!-- ===== PORTADA ===== -->
+  <!-- portada -->
   <section class="portada diseno">
     <div class="contenedor">
       <h1>Documento de diseño: Nueve Reinos</h1>
@@ -41,14 +41,14 @@
 
   <main id="contenido" class="contenedor documento">
 
-    <!-- ===== 1. IDEA ===== -->
+    <!-- idea -->
     <section>
       <h2>1. La idea del proyecto y a quién va dirigido</h2>
       <p>He creado una guía interactiva de <strong>God of War (2018)</strong>, un videojuego que me gusta mucho. En ella se pueden consultar personajes, enemigos, armas y reinos, buscar por texto, filtrar por categoría, ordenar por poder o peligro y marcar favoritos. Además, la persona puede añadir sus propias entradas con un formulario.</p>
       <p>Va dirigida a jugadores que quieren recordar rápidamente quién es cada personaje o dónde aparece algo, y también a gente que acaba de empezar el juego y quiere situarse. He elegido este tema porque tengo conocimiento de él y eso me ha permitido concentrarme en entender el JavaScript y no en inventar contenido. Todos los textos los he escrito yo con mis palabras. Las imágenes de las tarjetas las he conseguido yo y están en la carpeta <code>img/</code>; indico su procedencia en el apartado 6. Los valores de poder y peligro son una valoración mía, no datos oficiales.</p>
     </section>
 
-    <!-- ===== 2. DECISIONES DE DISEÑO ===== -->
+    <!-- decisiones de diseño -->
     <section>
       <h2>2. Decisiones de diseño</h2>
 
@@ -59,32 +59,37 @@
       <h3>Wireframes</h3>
       <p>Diseñé primero el móvil y después amplié a tableta y escritorio (enfoque <em>mobile first</em>). Estos son los esquemas que seguí:</p>
       <div class="wireframes">
-        <div class="wire una" role="img" aria-label="Wireframe móvil: cabecera, controles y una columna de tarjetas">
+        <div class="wire una" role="img" aria-label="Wireframe móvil: cabecera, portada, controles uno debajo de otro y una columna de tarjetas">
           <strong>Móvil (360 px)</strong>
           <div>Logo · Modo oscuro · Menú</div>
+          <div>Portada</div>
           <div>Buscador</div>
-          <div>Categoría</div>
+          <div>Categorías (píldoras)</div>
           <div>Orden</div>
+          <div>Solo favoritos</div>
+          <div>Limpiar filtros</div>
           <div>Tarjeta</div>
           <div>Tarjeta</div>
           <div>Pie</div>
         </div>
-        <div class="wire" role="img" aria-label="Wireframe escritorio: cabecera con menú, controles en una fila y tres columnas de tarjetas">
+        <div class="wire" role="img" aria-label="Wireframe escritorio: cabecera con menú, portada, controles en dos filas y cuatro columnas de tarjetas">
           <strong>Escritorio (1280 px)</strong>
           <div>Logo · Catálogo · Añadir entrada · Documento · Modo oscuro</div>
-          <div>Buscador · Categoría · Orden · Favoritos · Limpiar</div>
-          <div class="fila"><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div></div>
-          <div class="fila"><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div></div>
+          <div>Portada</div>
+          <div>Buscador · Orden · Limpiar</div>
+          <div>Categorías (píldoras) · Solo favoritos</div>
+          <div class="fila"><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div></div>
+          <div class="fila"><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div><div>Tarjeta</div></div>
           <div>Pie</div>
         </div>
       </div>
-      <p>En tableta (768 px) las tarjetas pasan a dos columnas y los controles a dos columnas. En escritorio, a tres columnas (así las imágenes salen más grandes) y el menú se ve siempre, sin botón.</p>
+      <p>En tableta (768 px) las tarjetas pasan a tres columnas y los controles se reparten en dos: el buscador con "Limpiar filtros" al lado, las píldoras debajo y luego el orden y el interruptor de favoritos. Como ahí las tarjetas son más estrechas, la parte de atrás lleva el texto y los botones un poco más pequeños. En escritorio (1280 px) hay cuatro columnas de tarjetas, los controles van en dos filas (buscador, orden y limpiar arriba; píldoras y favoritos abajo) y el menú se ve siempre, sin la hamburguesa. Hasta 1280 px el menú se abre con el botón.</p>
 
       <h3>Paleta</h3>
       <p>Quería que la web se sintiera como el juego: oscura, fría y con el rojo de Kratos como protagonista. En modo oscuro uso negro y rojo, con blancos huesos para el texto. En modo claro uso blancos, grises y el mismo rojo, un poco más oscuro para que el texto se lea bien. He quitado los naranjas y los azules que tenía al principio. Cada categoría tiene su propio tono (hueso, rojo, acero y rosa oscuro) en el borde de la tarjeta, pero además lleva su nombre escrito, para no depender solo del color. Todos los colores están en variables CSS, y cambian cuando JavaScript añade la clase <code>oscuro</code> al <code>body</code>. La cabecera, la portada y el pie son siempre oscuros en los dos modos, como una pantalla de menú de videojuego.</p>
       <div class="paleta">
         <div class="muestra" style="background:#080808;color:#eee8e3"><b>Fondo oscuro</b>#080808</div>
-        <div class="muestra" style="background:#141010;color:#eee8e3"><b>Panel oscuro</b>#141010</div>
+        <div class="muestra" style="background:#1d1717;color:#eee8e3"><b>Panel oscuro</b>#1d1717</div>
         <div class="muestra" style="background:#d3202b;color:#ffffff"><b>Rojo Kratos</b>#d3202b</div>
         <div class="muestra" style="background:#a4161a;color:#ffffff"><b>Rojo (modo claro)</b>#a4161a</div>
         <div class="muestra" style="background:#e9e6e3;color:#171313"><b>Fondo claro</b>#e9e6e3</div>
@@ -96,10 +101,11 @@
 
       <h3>Imágenes y ambientación</h3>
       <p>Debajo del menú cada página tiene una portada con una imagen del juego y un degradado negro encima para que el texto blanco se lea bien. En móvil el degradado va de arriba abajo y desde tableta va de izquierda a derecha, así el texto queda sobre la parte oscura y a la derecha se ve la imagen. En el catálogo y en "Añadir entrada" sale la cara de Kratos con la pintura roja, y en este documento Kratos con las Espadas del Caos. El pie de página y el panel del buscador usan otra imagen del juego muy oscurecida, como si fuera piedra. Detrás de todo hay una foto del lago helado en blanco y negro, muy oscurecida y fija, para dar ambiente sin quitar protagonismo a las tarjetas, que son opacas.</p>
-      <p>El logo de God of War sustituye al texto en la cabecera y su aro rojo es el icono de la pestaña. La cabecera se queda fija arriba al hacer scroll y tiene una línea roja debajo. El menú usa mayúsculas y pone un rombo rojo delante de la página actual. En móvil el botón del menú es una hamburguesa de trazos de sangre que se convierte en una X roja al abrirlo, y el botón del modo oscuro enseña la omega del logo (roja en oscuro y negra en claro). Al pasar el ratón por una tarjeta o un botón aparece un resplandor rojo, como una runa que se activa. Las tarjetas son verticales (4:5): por delante solo llevan la imagen, el nombre y un pequeño icono de girar en la esquina, y por detrás la información. Las imágenes están encuadradas un poco hacia arriba para no cortar las caras; en las que la versión pequeña era apaisada y se cortaba mal (el hacha, Baldur, Mimir...) uso la versión vertical de <code>img/grande/</code>. En la ficha emergente se ve siempre la versión completa, sin recortar. Si una entrada no tiene imagen o la imagen no carga, sale un icono de su categoría dibujado con SVG, para que todas las tarjetas tengan la misma altura. El formulario de "Añadir entrada" ocupa todo el ancho, sin imágenes al lado, para que se vea limpio.</p>
+      <p>En la portada del catálogo sale también el logo grande y un aviso de que hay pequeños spoilers. Al cargar la página, el contenido de la portada baja con un fundido, una cosa detrás de otra, y la raya roja de debajo del título crece cuando el título ya está. Por la portada suben unas brasas naranjas que se apagan antes de llegar arriba; las crea JavaScript con la misma función que las del modo espartano (<code>crearBrasas</code>), pero en el CSS las hago más lentas y discretas. Si la persona tiene activado "reducir movimiento" en su sistema, quito todas las animaciones.</p>
+      <p>El logo de God of War sustituye al texto en la cabecera y su aro rojo es el icono de la pestaña. La cabecera se queda fija arriba al hacer scroll y tiene una línea roja debajo. El menú usa mayúsculas y pone un rombo rojo delante de la página actual. En móvil el botón del menú es una hamburguesa de trazos de sangre que se convierte en una X roja al abrirlo, y el botón del modo oscuro enseña la omega del logo (roja en oscuro y negra en claro). Al pasar el ratón por un botón aparece un resplandor rojo, como una runa que se activa. Las tarjetas son verticales (4:5) y se giran: por delante llevan la imagen, el nombre sobre una franja oscura abajo y un botón redondo con una flecha de girar arriba a la derecha; por detrás, la información (categoría, papel, reino, descripción, barra de poder, estrellas de peligro y los botones) y, también arriba a la derecha, otro botón redondo igual pero con la flecha al revés para volver. Cada botón está dentro de su cara, así gira con ella y no tapa nada de la otra. En las tarjetas de reinos le pongo a la imagen una viñeta (bordes oscuros) y un poco más de contraste, para que los paisajes no se vean planos. Las imágenes están encuadradas un poco hacia arriba para no cortar las caras; en las que la versión pequeña era apaisada y se cortaba mal (el hacha, Baldur, Mimir...) uso la versión vertical de <code>img/grande/</code>. En la ficha emergente se ve siempre la versión completa, sin recortar. Si una entrada no tiene imagen o la imagen no carga, sale un icono de su categoría dibujado con SVG, para que todas las tarjetas tengan la misma altura. El formulario de "Añadir entrada" ocupa todo el ancho, sin imágenes al lado, para que se vea limpio.</p>
     </section>
 
-    <!-- ===== 3. TABLA DE FUNCIONALIDADES ===== -->
+    <!-- tabla de funcionalidades -->
     <section>
       <h2>3. Tabla de funcionalidades</h2>
       <div class="tabla-caja">
@@ -108,8 +114,8 @@
             <tr><th>Funcionalidad</th><th>Qué hace</th><th>Evento</th><th>Funciones que usa</th><th>Qué cambia en la página</th></tr>
           </thead>
           <tbody>
-            <tr><td>Generar tarjetas</td><td>Crea una tarjeta por cada objeto del array, más las que ha añadido la persona</td><td>Carga de la página</td><td><code>pintarCatalogo</code>, <code>obtenerTodas</code>, <code>crearTarjeta</code>, <code>crearElemento</code>, <code>crearBoton</code></td><td>Aparecen las tarjetas en la rejilla, una detrás de otra</td></tr>
-            <tr><td>Girar tarjeta</td><td>Por delante solo se ve la imagen y el nombre; al girarla aparecen los datos y los botones. Con ratón gira al pasar por encima, con teclado al llegar a sus botones y en el móvil al tocarla</td><td><code>click</code> (y <code>:hover</code> en CSS)</td><td><code>crearTarjeta</code>, <code>matchMedia</code></td><td>Clase <code>girada</code> en la tarjeta y giro 3D con <code>rotateY</code></td></tr>
+            <tr><td>Generar tarjetas</td><td>Crea una tarjeta por cada objeto del array, más las que ha añadido la persona</td><td>Carga de la página</td><td><code>iniciarCatalogo</code>, <code>pintarCatalogo</code>, <code>obtenerTodas</code>, <code>crearTarjeta</code>, <code>crearElemento</code>, <code>crearBoton</code></td><td>Aparecen las tarjetas en la rejilla, una detrás de otra</td></tr>
+            <tr><td>Girar tarjeta</td><td>Por delante solo se ve la imagen y el nombre; al girarla aparecen los datos y los botones. Se gira con el botón redondo de delante y vuelve con el botón redondo de atrás, igual en el móvil que en el ordenador. Con el teclado también gira al llegar a los botones de atrás</td><td><code>click</code> (delegación de eventos)</td><td><code>crearTarjeta</code>, <code>crearBoton</code>, <code>girarTarjeta</code></td><td>Clase <code>girada</code> en la tarjeta, <code>aria-expanded</code> en el botón de delante, el foco pasa al botón de la cara que se ve y giro 3D con <code>rotateY</code></td></tr>
             <tr><td>Imagen que no carga</td><td>Si falta la imagen de una tarjeta, pone el icono de su categoría</td><td><code>error</code></td><td><code>crearMarcador</code></td><td>La imagen se cambia por el icono</td></tr>
             <tr><td>Buscador</td><td>Filtra mientras escribo, sin tener en cuenta tildes ni mayúsculas</td><td><code>input</code></td><td><code>filtrarEntradas</code>, <code>normalizar</code></td><td>Se redibujan las tarjetas y el resumen</td></tr>
             <tr><td>Filtro y orden</td><td>Filtra por categoría (con unas "píldoras" que por dentro son botones de radio), ordena por nombre, poder o peligro y permite ver solo favoritos (con un interruptor)</td><td><code>change</code></td><td><code>filtrarEntradas</code>, <code>ordenarEntradas</code></td><td>Cambia la lista y se anima la aparición</td></tr>
@@ -118,24 +124,26 @@
             <tr><td>Ver ficha</td><td>Abre una ventana con todos los datos</td><td><code>click</code></td><td><code>abrirFicha</code>, <code>dibujarPeligro</code>, <code>rutaImagen</code></td><td>Se abre el <code>&lt;dialog&gt;</code> con la imagen grande</td></tr>
             <tr><td>Resumen</td><td>Cuenta resultados y calcula el poder medio</td><td>Al filtrar</td><td><code>calcularMedia</code></td><td>Cambia el texto con <code>aria-live</code></td></tr>
             <tr><td>Modo oscuro</td><td>Cambia entre oscuro y claro y lo recuerda</td><td><code>click</code></td><td><code>aplicarTema</code>, <code>iniciarTema</code></td><td>Clase <code>oscuro</code> en el body y <code>aria-pressed</code></td></tr>
-            <tr><td>Menú móvil</td><td>Abre y cierra el menú (también con Escape)</td><td><code>click</code>, <code>keydown</code></td><td><code>iniciarMenu</code></td><td>Clase <code>abierto</code> y <code>aria-expanded</code></td></tr>
+            <tr><td>Menú móvil</td><td>Abre y cierra el menú (también con Escape)</td><td><code>click</code>, <code>keydown</code></td><td><code>iniciarMenu</code>, <code>mostrarMenu</code></td><td>Clase <code>abierto</code> y <code>aria-expanded</code></td></tr>
             <tr><td>Formulario validado</td><td>Comprueba cada campo y muestra el error junto a él; si todo es correcto guarda la entrada</td><td><code>submit</code>, <code>change</code>, <code>input</code></td><td><code>validarCampo</code>, <code>mostrarError</code>, <code>avisar</code>, <code>iniciarFormulario</code></td><td>Mensajes de error, <code>aria-invalid</code>, foco en el primer campo con error, mensaje de éxito y lista "Mis entradas"</td></tr>
             <tr><td>Contador de caracteres</td><td>Cuenta las letras de la descripción mientras escribo</td><td><code>input</code></td><td><code>iniciarFormulario</code></td><td>Cambia el número de "Llevas X"</td></tr>
             <tr><td>Editar entradas propias</td><td>Carga una entrada en el formulario para cambiarla (desde "Mis entradas" o desde el botón Editar de su tarjeta, que abre <code>anotar.html?editar=id</code>) y guarda los cambios o cancela</td><td><code>click</code>, <code>submit</code></td><td><code>empezarEdicion</code>, <code>terminarEdicion</code>, <code>guardarStorage</code></td><td>El formulario se rellena, el botón pasa a "Guardar cambios" y la tarjeta se actualiza en el catálogo</td></tr>
             <tr><td>Borrar entradas propias</td><td>Quita una entrada de "Mis entradas" y también de favoritos</td><td><code>click</code> (delegación de eventos)</td><td><code>pintarPropias</code>, <code>leerStorage</code>, <code>guardarStorage</code></td><td>Desaparece de la lista y del catálogo</td></tr>
             <tr><td>Subir imagen en el formulario</td><td>Permite elegir una imagen (opcional), la recorta con la forma de la tarjeta (4:5) con un <code>canvas</code>, la reduce a 480×600 (si sobra de alto, quita más de abajo, porque las caras suelen estar arriba) y la guarda con la entrada</td><td><code>change</code>, <code>click</code></td><td><code>prepararImagen</code>, <code>quitarImagen</code>, <code>rutaImagen</code>, <code>validarCampo</code></td><td>Vista previa de la imagen y miniatura en "Mis entradas"; la tarjeta y la ficha la enseñan en el catálogo</td></tr>
-            <tr><td>Easter egg (modo espartano)</td><td>Con el código Konami (↑ ↑ ↓ ↓ ← → ← → B A) en el teclado, o pulsando las teclas del panel "Modo espartano" del pie, la página arde, tiembla, suben brasas, sale "¡ESPARTA!" y suena un grito; se quita solo a los 7 segundos o con Escape</td><td><code>keydown</code>, <code>click</code></td><td><code>iniciarEasterEgg</code>, <code>crearPanelCodigo</code>, <code>procesarTecla</code>, <code>encender</code>, <code>apagar</code>, <code>crearBrasas</code>, <code>reproducirGrito</code></td><td>Las teclas acertadas se encienden en rojo (y el panel tiembla si fallo), clase <code>espartano</code> en el body y una capa decorativa creada con <code>createElement</code></td></tr>
+            <tr><td>Brasas de la portada</td><td>Crea unas chispas que suben por la portada, cada una con posición, tamaño y velocidad al azar</td><td>Carga de la página</td><td><code>crearBrasas</code></td><td>Se añade una capa decorativa (con <code>aria-hidden</code>) detrás del texto de la portada</td></tr>
+            <tr><td>Easter egg (modo espartano)</td><td>Con el código Konami (↑ ↑ ↓ ↓ ← → ← → B A) en el teclado, o pulsando las teclas del panel "Modo espartano" del pie, la página arde, tiembla, suben brasas, sale "¡ESPARTA!" y suena un grito; se quita solo a los 7 segundos o con Escape</td><td><code>keydown</code>, <code>click</code></td><td><code>iniciarEasterEgg</code>, <code>crearPanelCodigo</code>, <code>procesarTecla</code>, <code>pintarProgreso</code>, <code>encender</code>, <code>apagar</code>, <code>crearBrasas</code>, <code>reproducirGrito</code></td><td>Las teclas acertadas se encienden en rojo (y el panel tiembla si fallo), clase <code>espartano</code> en el body y una capa decorativa creada con <code>createElement</code></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- ===== 4. PROBLEMAS ===== -->
+    <!-- problemas -->
     <section>
       <h2>4. Problemas y errores que me encontré y cómo los resolví</h2>
       <p><strong>Cada letra del buscador hacía parpadear las tarjetas.</strong> Al redibujar la rejilla se repetía la animación de aparición. Lo resolví añadiendo un parámetro <code>animar</code> a <code>pintarCatalogo</code>: solo animo al cargar y al cambiar filtros, no al escribir.</p>
       <p><strong>Al marcar un favorito se perdía el foco del teclado.</strong> Como la rejilla se vuelve a crear entera, el botón que había pulsado desaparecía. Después de redibujar busco el botón nuevo con su <code>data-id</code> y le devuelvo el foco.</p>
       <p><strong>Los botones de las tarjetas no respondían.</strong> Al principio ponía un <code>addEventListener</code> a cada botón, pero las tarjetas se crean y se borran continuamente. Lo solucioné con delegación de eventos: un único <code>click</code> en la rejilla y <code>closest('button')</code> para saber cuál se pulsó.</p>
+      <p><strong>En el móvil la tarjeta se giraba tocándola, y eso no era un botón.</strong> Al principio, en el móvil, cualquier toque sobre la tarjeta (un <code>article</code>) la giraba. Funcionaba, pero lo que se pulsaba no era ni un botón ni un enlace, y además con el teclado o con un lector de pantalla no había forma de girarla. Lo cambié por dos <code>button</code> redondos de verdad, uno en cada cara: el de delante para girarla (con <code>aria-expanded</code>, que dice si se ven los datos) y el de atrás para volver. Como solo llevan un icono, los dos tienen un <code>aria-label</code> que dice lo que hacen ("Ver los datos de Kratos", "Volver a la imagen de Kratos"). Primero probé con un solo botón flotando encima de las dos caras, pero tapaba parte de la información de atrás; dentro de cada cara gira con ella y no molesta. Los dos llevan la misma acción y llaman a <code>girarTarjeta</code>, que además pasa el foco al botón de la cara que queda a la vista; si no, con el teclado el foco se quedaba en la cara que se había ido. En el JavaScript quité el clic sobre la tarjeta, y ahora la delegación de eventos solo hace algo si se ha pulsado un botón. Al probarlo en el ordenador vi otro problema: la tarjeta también se giraba con el ratón encima (<code>:hover</code>), y como para pulsar el botón el ratón ya está encima, la tarjeta ya estaba girada y parecía que el botón no hacía nada. Quité el giro con hover y ahora se gira solo con los botones, igual en todos los tamaños.</p>
       <p><strong>La búsqueda no encontraba "Jötunheim" escribiendo "jotunheim".</strong> Creé la función <code>normalizar</code>, que pone todo en minúsculas y quita las tildes con <code>normalize('NFD')</code> y una expresión regular.</p>
       <p><strong>Seguridad al mostrar lo que escribe la persona.</strong> Si usaba <code>innerHTML</code>, alguien podía escribir código HTML en el formulario y se ejecutaría. Por eso uso siempre <code>textContent</code>.</p>
       <p><strong>Si <code>localStorage</code> falla o tiene datos rotos, la web podía romperse.</strong> Metí <code>JSON.parse</code> dentro de un <code>try/catch</code> en <code>leerStorage</code> y devuelvo un valor por defecto.</p>
@@ -144,24 +152,24 @@
       <p><strong>El temblor del panel al fallar solo salía la primera vez.</strong> Si la clase de la animación ya estaba puesta, volver a añadirla no hacía nada. La quito, leo <code>offsetWidth</code> para que el navegador "se entere" y la vuelvo a poner.</p>
     </section>
 
-    <!-- ===== 5. VERSIÓN 2 ===== -->
+    <!-- versión 2 -->
     <section>
       <h2>5. Qué mejoraría en una versión 2</h2>
       <p>Cambiaría las imágenes por capturas o dibujos hechos por mí y las ofrecería también en formato WebP para que pesen menos; sobre todo la de la portada, que es muy grande y tarda en cargar. También cargaría los datos desde un archivo JSON con <code>fetch</code> en lugar de tenerlos dentro del script, para separar mejor datos y código. Otra mejora sería añadir un comparador entre dos personajes o armas. Por último, haría un tutorial de bienvenida para quien entra por primera vez.</p>
     </section>
 
-    <!-- ===== 6. ORIGEN DEL CÓDIGO ===== -->
+    <!-- origen del código -->
     <section>
       <h2>6. Librerías y origen del código</h2>
-      <p>Imágenes: <em>(aquí escribo de dónde he sacado las imágenes y quién es el autor)</em>.</p>
-      <p>Sonido del grito (<code>audio/grito.mp3</code>): <em>(aquí escribo de dónde lo he sacado)</em>.</p>
+      <p>Imágenes: las he sacado de Pinterest. Son imágenes del juego God of War (2018), cuyos derechos son de Sony Interactive Entertainment y Santa Monica Studio; las uso solo para este trabajo de clase, sin ánimo de lucro.</p>
+      <p>Sonido del grito (<code>audio/grito.mp3</code>): lo he sacado del audio de <a href="https://www.youtube.com/watch?v=_RXJjz-kviw" target="_blank" rel="noopener noreferrer">este vídeo de YouTube</a>. Igual que las imágenes, lo uso solo para este trabajo de clase.</p>
       <p>No uso ninguna librería de JavaScript ni de CSS. Lo único externo es la fuente Cinzel de Google Fonts, que cargo con una etiqueta <code>&lt;link&gt;</code>. Para preparar el proyecto me he apoyado en una herramienta de inteligencia artificial (Claude) y después he leído y probado cada función para poder explicarla. En los comentarios del código explico cómo funciona cada una con mis palabras.</p>
     </section>
 
-    <!-- ===== 7. CAPTURAS ===== -->
+    <!-- capturas -->
     <section>
       <h2>7. Capturas de pantalla</h2>
-      <p>Las capturas están en la carpeta <code>capturas/</code>: el catálogo en móvil (360 px) con el menú cerrado y abierto, en tableta (768 px) y en ordenador (1280 px), la ficha abierta y el formulario mostrando los errores de validación.</p>
+      <p>Las capturas están en la carpeta <code>capturas/</code>: la web en móvil (<code>movil.png</code>), en tableta (<code>tablet.png</code>) y en ordenador (<code>ordenador.png</code>), y la consola del navegador sin ningún error (<code>consola.png</code>).</p>
     </section>
 
   </main>

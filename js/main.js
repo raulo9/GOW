@@ -1,13 +1,13 @@
-/* Nueve Reinos - main.js
-   Un solo archivo para las tres páginas. Cada parte solo arranca
+/* nueve reinos - main.js
+   un solo archivo para las tres páginas. cada parte solo arranca
    si en la página está su elemento (mirar el final del archivo). */
 'use strict';
 
-/* ---------- DATOS ----------
-   Las tarjetas no están en el HTML, las creo desde este array.
-   El poder y el peligro los he puesto yo a ojo. */
+/* datos
+   las tarjetas no están en el html, las creo desde este array.
+   el poder y el peligro los he puesto yo a ojo. */
 const entradas = [
-  // --- Personajes ---
+  // --- personajes ---
   { id: 1, categoria: 'Personaje', nombre: 'Kratos', reino: 'Midgard', rol: 'Protagonista', imagen: 'kratos.jpg',
     descripcion: 'Antiguo dios de la guerra griego que vive retirado en Midgard con su hijo e intenta controlar su ira.', poder: 95, peligro: 5 },
   { id: 2, categoria: 'Personaje', nombre: 'Atreus', reino: 'Midgard', rol: 'Hijo de Kratos', imagen: 'atreus.jpg',
@@ -26,7 +26,7 @@ const entradas = [
   { id: 25, categoria: 'Personaje', nombre: 'Jörmungandr', reino: 'Midgard', rol: 'La Serpiente del Mundo', imagen: 'jormungandr.jpg',
     descripcion: 'Inmensa serpiente que rodea Midgard bajo las aguas. Es muy sabia, conoce muchos secretos y habla con Atreus.', poder: 99, peligro: 2 },
 
-  // --- Enemigos ---
+  // --- enemigos ---
   { id: 8, categoria: 'Enemigo', nombre: 'Baldur', reino: 'Midgard', rol: 'Jefe principal', imagen: 'baldur.jpg', vertical: true, encuadre: 'center top',
     descripcion: 'Dios nórdico que no siente dolor y persigue a Kratos durante toda la historia. Muy rápido y resistente.', poder: 90, peligro: 5 },
   { id: 9, categoria: 'Enemigo', nombre: 'Draugr', reino: 'Varios reinos', rol: 'Enemigo común', imagen: 'draugr.jpg', vertical: true, encuadre: 'center top',
@@ -42,7 +42,7 @@ const entradas = [
   { id: 14, categoria: 'Enemigo', nombre: 'Magni y Modi', reino: 'Midgard', rol: 'Hermanos guerreros', imagen: 'magni-y-modi.jpg', vertical: true,
     descripcion: 'Hijos de Thor. Aparecen más tarde en la historia y son agresivos y muy orgullosos.', poder: 80, peligro: 4 },
 
-  // --- Armas ---
+  // --- armas ---
   { id: 15, categoria: 'Arma', nombre: 'Hacha Leviatán', reino: 'Midgard', rol: 'Arma principal', imagen: 'hacha-leviatan-entera.jpg', encuadre: 'center top',
     descripcion: 'Hacha mágica de hielo. Se puede lanzar y vuelve a la mano de Kratos con solo pulsar un botón.', poder: 85, peligro: 4 },
   { id: 16, categoria: 'Arma', nombre: 'Hojas del Caos', reino: 'Varios reinos', rol: 'Arma de fuego', imagen: 'hojas-del-caos.jpg',
@@ -52,7 +52,7 @@ const entradas = [
   { id: 18, categoria: 'Arma', nombre: 'Arco de Atreus', reino: 'Midgard', rol: 'Arma a distancia', imagen: 'atreus-y-su-arco.jpg', encuadre: 'right center',
     descripcion: 'Arco de Atreus con el que ayuda desde lejos. Atonta y distrae a los enemigos mientras Kratos ataca.', poder: 45, peligro: 2 },
 
-  // --- Reinos ---
+  // --- reinos ---
   { id: 19, categoria: 'Reino', nombre: 'Midgard', reino: 'Midgard', rol: 'Reino de los mortales', imagen: 'midgard.jpg',
     descripcion: 'Donde empieza y gran parte de la aventura. Incluye bosques, montañas y el gran Lago de los Nueve.', poder: 50, peligro: 2 },
   { id: 20, categoria: 'Reino', nombre: 'Alfheim', reino: 'Alfheim', rol: 'Reino de los elfos', imagen: 'alfheim.jpg',
@@ -67,15 +67,15 @@ const entradas = [
     descripcion: 'Reino de los gigantes y destino final del viaje de Kratos y Atreus.', poder: 80, peligro: 2 }
 ];
 
-// Nombres que uso en localStorage
+// nombres que uso en localStorage
 const CLAVE_TEMA = 'nr-tema';
 const CLAVE_FAV = 'nr-favoritos';
 const CLAVE_PROPIAS = 'nr-propias';
 
 
-/* ---------- FUNCIONES QUE USO EN TODAS PARTES ---------- */
+/* funciones que uso en todas partes */
 
-// Si no hay nada guardado o el JSON está mal, devuelvo el valor por defecto
+// si no hay nada guardado o el json está mal, devuelvo el valor por defecto
 function leerStorage(clave, porDefecto) {
   try {
     const guardado = localStorage.getItem(clave);
@@ -85,7 +85,7 @@ function leerStorage(clave, porDefecto) {
   }
 }
 
-// Devuelve false si no se ha podido guardar (por ejemplo, si no queda espacio)
+// devuelve false si no se ha podido guardar (por ejemplo, si no queda espacio)
 function guardarStorage(clave, valor) {
   try {
     localStorage.setItem(clave, JSON.stringify(valor));
@@ -95,12 +95,12 @@ function guardarStorage(clave, valor) {
   }
 }
 
-// Minúsculas y sin tildes, así "jotunheim" encuentra "Jötunheim"
+// minúsculas y sin tildes, así "jotunheim" encuentra "jötunheim"
 function normalizar(texto) {
   return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 
-// Uso textContent y no innerHTML para que no se pueda meter HTML desde el formulario
+// uso textContent y no innerHTML para que no se pueda meter html desde el formulario
 function crearElemento(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
   if (clase) elemento.className = clase;
@@ -108,7 +108,7 @@ function crearElemento(etiqueta, clase, texto) {
   return elemento;
 }
 
-// Botón con data-accion y data-id, para saber luego qué se ha pulsado
+// botón con data-accion y data-id, para saber luego qué se ha pulsado
 function crearBoton(texto, clase, accion, id) {
   const boton = crearElemento('button', clase, texto);
   boton.type = 'button';
@@ -117,15 +117,15 @@ function crearBoton(texto, clase, accion, id) {
   return boton;
 }
 
-// Las imágenes que sube la persona ya son un "data:..." y van tal cual en el src.
-// Las que llevan "vertical" usan la versión grande también en la tarjeta,
+// las imágenes que sube la persona ya son un "data:..." y van tal cual en el src.
+// las que llevan "vertical" usan la versión grande también en la tarjeta,
 // porque la pequeña es apaisada y en la tarjeta (que es vertical) se cortaba mal
 function rutaImagen(entrada, grande) {
   if (entrada.imagen.startsWith('data:')) return entrada.imagen;
   return (grande || entrada.vertical ? 'img/grande/' : 'img/') + entrada.imagen;
 }
 
-// Las de la guía más las que ha creado la persona
+// las de la guía más las que ha creado la persona
 function obtenerTodas() {
   return entradas.concat(leerStorage(CLAVE_PROPIAS, []));
 }
@@ -136,8 +136,9 @@ function dibujarPeligro(numero) {
 }
 
 
-/* ---------- MODO OSCURO ---------- */
+/* modo oscuro */
 
+// pone el tema en la página y cambia el icono y el texto del botón
 function aplicarTema(oscuro) {
   const boton = document.querySelector('#btnTema');
   document.body.classList.toggle('oscuro', oscuro);
@@ -146,8 +147,9 @@ function aplicarTema(oscuro) {
   boton.setAttribute('aria-label', oscuro ? 'Modo oscuro activado. Pulsa para el modo claro' : 'Modo claro activado. Pulsa para el modo oscuro');
 }
 
+// cargo el tema guardado y preparo el botón para cambiarlo
 function iniciarTema() {
-  // Empieza en oscuro salvo que se haya guardado "claro"
+  // empieza en oscuro salvo que se haya guardado "claro"
   aplicarTema(leerStorage(CLAVE_TEMA, 'oscuro') === 'oscuro');
 
   document.querySelector('#btnTema').addEventListener('click', function () {
@@ -158,12 +160,14 @@ function iniciarTema() {
 }
 
 
-/* ---------- MENÚ DEL MÓVIL ---------- */
+/* menú del móvil */
 
+// el botón de hamburguesa abre y cierra el menú en el móvil
 function iniciarMenu() {
   const boton = document.querySelector('#btnMenu');
   const menu = document.querySelector('#menu');
 
+  // true lo abre y false lo cierra (y aviso con aria-expanded)
   function mostrarMenu(abrir) {
     menu.classList.toggle('abierto', abrir);
     boton.setAttribute('aria-expanded', String(abrir));
@@ -173,7 +177,7 @@ function iniciarMenu() {
     mostrarMenu(!menu.classList.contains('abierto'));
   });
 
-  // Con Escape se cierra y el foco vuelve al botón
+  // con escape se cierra y el foco vuelve al botón
   document.addEventListener('keydown', function (evento) {
     if (evento.key === 'Escape' && menu.classList.contains('abierto')) {
       mostrarMenu(false);
@@ -183,8 +187,9 @@ function iniciarMenu() {
 }
 
 
-/* ---------- CATÁLOGO (index.html) ---------- */
+/* catálogo (index.html) */
 
+// se tiene que cumplir todo a la vez: el texto, la categoría y lo de solo favoritos
 function filtrarEntradas(lista, texto, categoria, soloFav, favoritos) {
   const buscado = normalizar(texto.trim());
   return lista.filter(function (entrada) {
@@ -196,7 +201,7 @@ function filtrarEntradas(lista, texto, categoria, soloFav, favoritos) {
   });
 }
 
-// Ordeno una copia (slice) para no tocar la lista original
+// ordeno una copia (slice) para no tocar la lista original
 function ordenarEntradas(lista, criterio) {
   const copia = lista.slice();
   if (criterio === 'poder') {
@@ -209,7 +214,7 @@ function ordenarEntradas(lista, criterio) {
   return copia;
 }
 
-// Si la lista está vacía devuelvo 0 para no dividir entre cero
+// si la lista está vacía devuelvo 0 para no dividir entre cero
 function calcularMedia(lista, campo) {
   if (lista.length === 0) return 0;
   let suma = 0;
@@ -217,15 +222,15 @@ function calcularMedia(lista, campo) {
   return Math.round(suma / lista.length);
 }
 
-// Recuadro con el icono de la categoría para cuando no hay imagen (el icono lo pone el CSS)
+// recuadro con el icono de la categoría para cuando no hay imagen (el icono lo pone el css)
 function crearMarcador(entrada) {
   const marcador = crearElemento('div', 'marcador ' + normalizar(entrada.categoria));
   marcador.setAttribute('aria-hidden', 'true');
   return marcador;
 }
 
-// La tarjeta tiene dos caras: delante solo la imagen y el nombre,
-// y detrás (al girarla) toda la información y los botones
+// la tarjeta tiene dos caras: delante la imagen, el nombre y el botón redondo de girar,
+// y detrás (al girarla) toda la información, los botones y otro botón redondo para volver
 function crearTarjeta(entrada, esFavorita) {
   const tarjeta = crearElemento('article', 'tarjeta ' + normalizar(entrada.categoria));
   const frente = crearElemento('div', 'cara frente');
@@ -246,10 +251,21 @@ function crearTarjeta(entrada, esFavorita) {
   } else {
     frente.appendChild(crearMarcador(entrada));
   }
-  frente.appendChild(crearElemento('h3', '', entrada.nombre));
+  // abajo, sobre la franja oscura, el nombre
+  const pie = crearElemento('div', 'frente-pie');
+  pie.appendChild(crearElemento('h3', '', entrada.nombre));
+  frente.appendChild(pie);
 
-  // arriba: la categoría y, si la entrada es tuya, un enlace pequeño para editarla
-  // (abre el formulario con ?editar=id)
+  // botón redondo arriba a la derecha para girar la tarjeta. así lo que se pulsa es un button
+  // y no el article (en el móvil es la única forma de girarla). no lleva texto, solo el icono
+  // (lo pone el css), por eso el aria-label dice lo que hace
+  const verDatos = crearBoton('', 'girar', 'girar', entrada.id);
+  verDatos.setAttribute('aria-label', 'Ver los datos de ' + entrada.nombre);
+  verDatos.setAttribute('aria-expanded', 'false');   // false = se ve la imagen, true = se ven los datos
+  frente.appendChild(verDatos);
+
+  // arriba: la categoría, si la entrada es tuya un enlace pequeño para editarla
+  // (abre el formulario con ?editar=id), y el botón redondo para volver a la imagen
   const cabeza = crearElemento('div', 'dorso-cabeza');
   cabeza.appendChild(crearElemento('p', 'etiqueta', entrada.categoria + (entrada.propia ? ' · tuya' : '')));
   if (entrada.propia) {
@@ -258,6 +274,10 @@ function crearTarjeta(entrada, esFavorita) {
     editar.setAttribute('aria-label', 'Editar ' + entrada.nombre);
     cabeza.appendChild(editar);
   }
+  // misma acción "girar" que el de delante, porque los dos hacen lo mismo: darle la vuelta
+  const volver = crearBoton('', 'volver', 'girar', entrada.id);
+  volver.setAttribute('aria-label', 'Volver a la imagen de ' + entrada.nombre);
+  cabeza.appendChild(volver);
   dorso.appendChild(cabeza);
   dorso.appendChild(crearElemento('p', 'dato', entrada.rol ? entrada.rol + ' · ' + entrada.reino : entrada.reino));
   dorso.appendChild(crearElemento('p', 'descripcion', entrada.descripcion));
@@ -287,6 +307,19 @@ function crearTarjeta(entrada, esFavorita) {
   return tarjeta;
 }
 
+// le doy la vuelta a la tarjeta con la clase "girada" (el giro lo hace el css).
+// sirve para los dos botones redondos (el de delante y el de volver), por eso busco la tarjeta desde el botón
+function girarTarjeta(boton) {
+  const tarjeta = boton.closest('.tarjeta');
+  const girada = tarjeta.classList.toggle('girada');
+  // aria-expanded va en el de delante, para que el lector de pantalla sepa si se ven los datos
+  tarjeta.querySelector('.girar').setAttribute('aria-expanded', String(girada));
+  // paso el foco al botón de la cara que se ve ahora; si no, con el teclado se quedaría
+  // en la cara que se ha ido (y la de atrás no se daría la vuelta, porque el css la gira si tiene el foco)
+  tarjeta.querySelector(girada ? '.volver' : '.girar').focus({ preventScroll: true });
+}
+
+// preparo los filtros y los botones de las tarjetas, y pinto el catálogo la primera vez
 function iniciarCatalogo() {
   const buscador = document.querySelector('#buscador');
   const controles = document.querySelector('#controles');
@@ -297,8 +330,6 @@ function iniciarCatalogo() {
   const resumen = document.querySelector('#resumen');
   const vacio = document.querySelector('#vacio');
   let favoritos = leerStorage(CLAVE_FAV, []);   // array de ids
-  // en pantallas táctiles o estrechas (diseño móvil) la tarjeta se gira tocándola
-  const modoToque = window.matchMedia('(hover: none), (max-width: 767px)');
 
   // animar solo al cargar y al cambiar filtros; con cada letra del buscador parpadeaba todo
   function pintarCatalogo(animar) {
@@ -321,7 +352,13 @@ function iniciarCatalogo() {
     vacio.hidden = lista.length > 0;
   }
 
+  // si ya era favorito lo quito, y si no lo añado
   function alternarFavorito(id) {
+    // miro antes de redibujar si la tarjeta estaba girada, para dejarla igual
+    const selector = 'button[data-accion="fav"][data-id="' + id + '"]';
+    const viejo = rejilla.querySelector(selector);
+    const estabaGirada = viejo !== null && viejo.closest('.tarjeta').classList.contains('girada');
+
     if (favoritos.includes(id)) {
       favoritos = favoritos.filter(f => f !== id);
     } else {
@@ -331,16 +368,17 @@ function iniciarCatalogo() {
     pintarCatalogo(false);
 
     // al redibujar se pierde el foco, así que se lo devuelvo al botón nuevo
-    const boton = rejilla.querySelector('button[data-accion="fav"][data-id="' + id + '"]');
+    const boton = rejilla.querySelector(selector);
     if (boton) {
-      // en el móvil la tarjeta nueva saldría sin girar; la dejo girada como estaba
-      if (modoToque.matches) boton.closest('.tarjeta').classList.add('girada');
+      // la tarjeta nueva sale sin girar; si la otra estaba girada, la giro con su botón de delante
+      if (estabaGirada) girarTarjeta(boton.closest('.tarjeta').querySelector('.girar'));
       boton.focus();
       boton.classList.add('pop');
       boton.addEventListener('animationend', () => boton.classList.remove('pop'), { once: true });
     }
   }
 
+  // relleno la ventana (dialog) con los datos de la entrada y la abro
   function abrirFicha(id) {
     const entrada = obtenerTodas().find(e => e.id === id);
     if (!entrada) return;
@@ -375,29 +413,25 @@ function iniciarCatalogo() {
   orden.addEventListener('change', () => pintarCatalogo(true));
   soloFav.addEventListener('change', () => pintarCatalogo(true));
 
-  // si se pulsa Enter en el buscador no quiero que se recargue la página
+  // si se pulsa enter en el buscador no quiero que se recargue la página
   controles.addEventListener('submit', evento => evento.preventDefault());
 
   document.querySelector('#btnLimpiar').addEventListener('click', function () {
     buscador.value = '';
-    controles.elements.categoria.value = 'todas';   // marca la píldora "Todas"
+    controles.elements.categoria.value = 'todas';   // marca la píldora "todas"
     orden.value = 'nombre';
     soloFav.checked = false;
     pintarCatalogo(true);
     buscador.focus();
   });
 
-  // Un solo click en la rejilla para todos los botones (delegación de eventos),
+  // un solo click en la rejilla para todos los botones (delegación de eventos),
   // porque las tarjetas se borran y se crean cada dos por tres
   rejilla.addEventListener('click', function (evento) {
     const boton = evento.target.closest('button');
-    if (!boton) {
-      // en el móvil no hay ratón para el hover, así que la tarjeta se gira tocándola
-      const tarjeta = evento.target.closest('.tarjeta');
-      if (tarjeta && !evento.target.closest('a') && modoToque.matches) tarjeta.classList.toggle('girada');
-      return;
-    }
+    if (!boton) return;   // si no se ha pulsado un botón no hago nada (la tarjeta en sí no se pulsa)
     const id = Number(boton.dataset.id);
+    if (boton.dataset.accion === 'girar') girarTarjeta(boton);
     if (boton.dataset.accion === 'fav') alternarFavorito(id);
     if (boton.dataset.accion === 'ver') abrirFicha(id);
   });
@@ -406,9 +440,9 @@ function iniciarCatalogo() {
 }
 
 
-/* ---------- FORMULARIO (anotar.html) ---------- */
+/* formulario (anotar.html) */
 
-// Devuelve el error del campo, o '' si está bien
+// devuelve el error del campo, o '' si está bien
 function validarCampo(campo) {
   const valor = campo.value.trim();
 
@@ -428,7 +462,7 @@ function validarCampo(campo) {
     }
   }
 
-  // la imagen no es obligatoria, pero si hay archivo tiene que ser imagen y de 8 MB como mucho
+  // la imagen no es obligatoria, pero si hay archivo tiene que ser imagen y de 8 mb como mucho
   if (campo.id === 'imagen' && campo.files.length > 0) {
     const archivo = campo.files[0];
     if (!archivo.type.startsWith('image/')) return 'El archivo tiene que ser una imagen (PNG, JPG o WebP).';
@@ -441,7 +475,7 @@ function validarCampo(campo) {
   return '';
 }
 
-// Pone el error debajo del campo y devuelve true si está bien
+// pone el error debajo del campo y devuelve true si está bien
 function mostrarError(campo) {
   const mensaje = validarCampo(campo);
   document.querySelector('#error-' + campo.id).textContent = mensaje;
@@ -449,7 +483,7 @@ function mostrarError(campo) {
   return mensaje === '';
 }
 
-// Recorto la imagen con la forma de las tarjetas con un canvas y la paso a texto
+// recorto la imagen con la forma de las tarjetas con un canvas y la paso a texto
 // para poder guardarla en localStorage sin que ocupe demasiado
 function prepararImagen(archivo) {
   return new Promise(function (resolver, rechazar) {
@@ -479,6 +513,7 @@ function prepararImagen(archivo) {
   });
 }
 
+// todo lo del formulario: validar, guardar, editar y la lista de mis entradas
 function iniciarFormulario() {
   const formulario = document.querySelector('#formulario');
   const campos = formulario.querySelectorAll('input, select, textarea');
@@ -494,10 +529,12 @@ function iniciarFormulario() {
   let imagenElegida = '';   // '' = sin imagen
   let editandoId = null;    // null = estoy creando una nueva
 
+  // mensaje encima del formulario; si no le paso clase sale como mensaje bueno
   function avisar(texto, clase) {
     mensajeOk.replaceChildren(crearElemento('p', clase || 'mensaje-ok', texto));
   }
 
+  // dejo el campo de la imagen como al principio, sin vista previa ni error
   function quitarImagen() {
     imagenElegida = '';
     campoImagen.value = '';
@@ -507,7 +544,7 @@ function iniciarFormulario() {
     campoImagen.setAttribute('aria-invalid', 'false');
   }
 
-  // Lista "Mis entradas", cada una con Editar y Borrar
+  // lista "mis entradas", cada una con editar y borrar
   function pintarPropias() {
     const propias = leerStorage(CLAVE_PROPIAS, []);
     lista.replaceChildren();
@@ -532,7 +569,7 @@ function iniciarFormulario() {
     document.querySelector('#sinPropias').hidden = propias.length > 0;
   }
 
-  // Vuelve a "crear nueva": formulario vacío y sin errores
+  // vuelve a "crear nueva": formulario vacío y sin errores
   function terminarEdicion() {
     editandoId = null;
     quitarImagen();
@@ -546,7 +583,7 @@ function iniciarFormulario() {
     botonCancelar.hidden = true;
   }
 
-  // Rellena el formulario con una entrada para cambiarla
+  // rellena el formulario con una entrada para cambiarla
   function empezarEdicion(id) {
     const entrada = leerStorage(CLAVE_PROPIAS, []).find(e => e.id === id);
     if (!entrada) return;   // por si el id de la dirección no existe
@@ -584,7 +621,7 @@ function iniciarFormulario() {
     contador.textContent = descripcion.value.length;
   });
 
-  // Compruebo cada campo al salir de él, y si ya tenía error lo vuelvo a mirar mientras escribe
+  // compruebo cada campo al salir de él, y si ya tenía error lo vuelvo a mirar mientras escribe
   campos.forEach(function (campo) {
     campo.addEventListener('change', () => mostrarError(campo));
     campo.addEventListener('input', function () {
@@ -640,7 +677,7 @@ function iniciarFormulario() {
       entrada = Object.assign({}, propias[posicion], datos);
       propias[posicion] = entrada;
     } else {
-      // Date.now() me sirve de id porque nunca se repite
+      // date.now() me sirve de id porque nunca se repite
       entrada = Object.assign({ id: Date.now(), rol: '', propia: true }, datos);
       propias.push(entrada);
     }
@@ -660,7 +697,7 @@ function iniciarFormulario() {
     pintarPropias();
   });
 
-  // Editar y Borrar de "Mis entradas" (otra vez delegación de eventos)
+  // editar y borrar de "mis entradas" (otra vez delegación de eventos)
   lista.addEventListener('click', function (evento) {
     const boton = evento.target.closest('button');
     if (!boton) return;
@@ -677,21 +714,21 @@ function iniciarFormulario() {
 
   pintarPropias();
 
-  // Si vengo del botón "Editar" de una tarjeta, la dirección trae ?editar=id
+  // si vengo del botón "editar" de una tarjeta, la dirección trae ?editar=id
   const idEnDireccion = new URLSearchParams(window.location.search).get('editar');
   if (idEnDireccion !== null) empezarEdicion(Number(idEnDireccion));
 }
 
 
-/* ---------- EASTER EGG: MODO ESPARTANO ----------
-   Con el código Konami (↑ ↑ ↓ ↓ ← → ← → B A) la página arde, suben brasas
-   y suena un grito. Se quita solo a los 7 segundos o con Escape. */
+/* easter egg: modo espartano
+   con el código konami (↑ ↑ ↓ ↓ ← → ← → b a) la página arde, suben brasas
+   y suena un grito. se quita solo a los 7 segundos o con escape. */
 
 const RUTA_GRITO = 'audio/grito.mp3';
 const CODIGO_KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
 const SEGUNDOS_FUEGO = 7;
 
-// Cada brasa con posición, tamaño y velocidad al azar
+// cada brasa con posición, tamaño y velocidad al azar
 function crearBrasas(cantidad) {
   const contenedor = crearElemento('div', 'brasas');
   contenedor.setAttribute('aria-hidden', 'true');
@@ -707,14 +744,14 @@ function crearBrasas(cantidad) {
   return contenedor;
 }
 
-// Si el navegador no deja reproducirlo, da igual: el fuego sale igual
+// si el navegador no deja reproducirlo, da igual: el fuego sale igual
 function reproducirGrito() {
   const sonido = new Audio(RUTA_GRITO);
   sonido.volume = 0.8;
   sonido.play().catch(function () {});
 }
 
-// Panel del pie con una tecla por paso del código. Son botones,
+// panel del pie con una tecla por paso del código. son botones,
 // así que también se puede hacer con el dedo en el móvil
 function crearPanelCodigo(alPulsar) {
   const nombres = {
@@ -743,6 +780,7 @@ function crearPanelCodigo(alPulsar) {
   return { panel: panel, teclas: teclas };
 }
 
+// pongo el panel en el pie y voy mirando las teclas para ver si se hace el código
 function iniciarEasterEgg() {
   let posicion = 0;          // teclas acertadas seguidas
   let temporizador = null;
@@ -756,6 +794,7 @@ function iniciarEasterEgg() {
     codigo.teclas.forEach((tecla, i) => tecla.classList.toggle('encendida', i < posicion));
   }
 
+  // quito el fuego (cuando pasa el tiempo o al pulsar escape)
   function apagar() {
     clearTimeout(temporizador);
     document.body.classList.remove('espartano');
@@ -765,6 +804,7 @@ function iniciarEasterEgg() {
     }
   }
 
+  // creo la capa con las llamas, las brasas y el texto, y la apago sola a los 7 segundos
   function encender() {
     if (capa) return;   // ya está ardiendo
     capa = crearElemento('div', 'fuego-capa');
@@ -788,7 +828,7 @@ function iniciarEasterEgg() {
     temporizador = setTimeout(apagar, SEGUNDOS_FUEGO * 1000);
   }
 
-  // Sirve tanto para el teclado como para los botones del panel
+  // sirve tanto para el teclado como para los botones del panel
   function procesarTecla(tecla) {
     if (tecla === CODIGO_KONAMI[posicion]) {
       posicion++;
@@ -822,17 +862,17 @@ function iniciarEasterEgg() {
       return;
     }
     const tecla = evento.key.toLowerCase();
-    // Mayús, Ctrl, etc. no cuentan
+    // mayús, ctrl, etc. no cuentan
     if (['shift', 'control', 'alt', 'meta', 'capslock'].includes(tecla)) return;
-    // Enter o espacio sobre una tecla del panel ya cuentan por el click; así no cuento dos veces
+    // enter o espacio sobre una tecla del panel ya cuentan por el click; así no cuento dos veces
     if (evento.target.closest('.tecla') && (tecla === 'enter' || tecla === ' ')) return;
     procesarTecla(tecla);
   });
 }
 
 
-/* ---------- ARRANQUE ----------
-   El script lleva defer, así que el HTML ya está cargado aquí */
+/* arranque
+   el script lleva defer, así que el html ya está cargado aquí */
 iniciarTema();
 iniciarMenu();
 iniciarEasterEgg();

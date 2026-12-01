@@ -1,11 +1,11 @@
-/* Nueve Reinos - estilos.css
-   Una sola hoja para las tres páginas. Mobile first: primero el móvil
+/* nueve reinos - estilos.css
+   una sola hoja para las tres páginas. mobile first: primero el móvil
    y abajo del todo las media queries de tableta (768px) y escritorio (1280px).
-   La cabecera, la portada y el pie son siempre oscuros; el modo claro/oscuro
+   la cabecera, la portada y el pie son siempre oscuros; el modo claro/oscuro
    solo cambia la parte del medio. */
 
-/* ---------- 1. Variables ----------
-   :root es el modo claro. Cuando JS pone la clase "oscuro" en el body
+/* variables
+   :root es el modo claro. cuando js pone la clase "oscuro" en el body
    se cambian por las de abajo. */
 :root {
   --fuente-titulo: "Cinzel", Georgia, "Times New Roman", serif;
@@ -16,7 +16,7 @@
   --texto: #171313;
   --suave: #585049;
   --borde: #cdc6c0;
-  --acento: #a4161a;      /* rojo Kratos */
+  --acento: #a4161a;      /* rojo kratos */
   --acento-hover: #c1121f;
   --acento-texto: #ffffff;
   --enlace: #a4161a;
@@ -55,7 +55,7 @@ body.oscuro {
   --sombra: 0 2px 12px rgba(0, 0, 0, .7);
 }
 
-/* ---------- 2. Base ---------- */
+/* base */
 /* rojo en vez del azul del navegador (casillas, selección y toque en el móvil) */
 :root { accent-color: var(--acento); }
 ::selection { background: var(--acento); color: #fff; }
@@ -68,7 +68,7 @@ body {
   overflow-x: clip;   /* red de seguridad: nada puede hacer que la página se desplace de lado */
   background: var(--fondo);
   color: var(--texto);
-  font-family: var(--fuente-titulo);   /* Cinzel para todo */
+  font-family: var(--fuente-titulo);   /* cinzel para todo */
   letter-spacing: .02em;
   line-height: 1.65;
   transition: background .3s, color .3s;
@@ -79,7 +79,7 @@ body.oscuro {
     var(--fondo);
 }
 
-/* Foto del lago helado fija detrás de todo, en gris y muy tapada */
+/* foto del lago helado fija detrás de todo, en gris y muy tapada */
 body::before {
   content: "";
   position: fixed;
@@ -111,7 +111,7 @@ select:focus-visible, textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* enlace "Saltar al contenido": escondido hasta que recibe el foco */
+/* enlace "saltar al contenido": escondido hasta que recibe el foco */
 .saltar {
   position: absolute;
   left: -999px;
@@ -130,7 +130,7 @@ select:focus-visible, textarea:focus-visible {
   padding: 0 1rem;
 }
 
-/* ---------- 3. Cabecera y menú ---------- */
+/* cabecera y menú */
 .cabecera {
   background: #0a0707;
   color: #eee8e3;
@@ -159,10 +159,10 @@ select:focus-visible, textarea:focus-visible {
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .8));
 }
 
-/* en el móvil el menú está escondido hasta que JS le pone "abierto" */
+/* en el móvil el menú está escondido hasta que js le pone "abierto" */
 .menu { display: none; width: 100%; }
 
-/* Hamburguesa de sangre (PNG). Al abrir el menú la escondo y saco una X */
+/* hamburguesa de sangre (png). al abrir el menú la escondo y saco una x */
 #btnMenu {
   position: relative;
   width: 60px;
@@ -230,7 +230,7 @@ select:focus-visible, textarea:focus-visible {
 
 .cabecera a:focus-visible, .cabecera button:focus-visible { outline-color: #fff; }
 
-/* ---------- 4. Botones ---------- */
+/* botones */
 .boton {
   font: inherit;
   cursor: pointer;
@@ -254,7 +254,7 @@ select:focus-visible, textarea:focus-visible {
 /* botón pulsado (aria-pressed="true"), por ejemplo un favorito */
 .boton[aria-pressed="true"] { border-color: var(--acento); background: var(--acento); color: var(--acento-texto); }
 
-/* Botón del tema: solo el logo. Negro con borde rojo en oscuro, claro en modo claro */
+/* botón del tema: solo el logo. negro con borde rojo en oscuro, claro en modo claro */
 #btnTema {
   background: #0a0707;
   border-color: var(--acento);
@@ -266,9 +266,9 @@ select:focus-visible, textarea:focus-visible {
 #btnTema[aria-pressed="false"] { background: #e9e6e3; border-color: #e9e6e3; }
 #btnTema img { display: block; height: 20px; width: auto; }
 
-/* ---------- 5. Portada ----------
-   Imagen del juego con un degradado negro encima para que se lea el texto.
-   La imagen va en --foto, así en la tableta solo cambio el degradado. */
+/* portada
+   imagen del juego con un degradado negro encima para que se lea el texto.
+   la imagen va en --foto, así en la tableta solo cambio el degradado. */
 .portada {
   --foto: url("../img/walppaperjpg.jpg") 70% 30%;
   position: relative;
@@ -310,7 +310,7 @@ select:focus-visible, textarea:focus-visible {
   background: rgba(0, 0, 0, .55);
 }
 
-/* Entrada de la portada: cada cosa baja con un fundido, una detrás de otra,
+/* entrada de la portada: cada cosa baja con un fundido, una detrás de otra,
    y la raya roja del título crece cuando el título ya está */
 .portada .contenedor > * { animation: entrar .7s ease-out both; }
 .portada .contenedor > :nth-child(2) { animation-delay: .15s; }
@@ -321,7 +321,7 @@ select:focus-visible, textarea:focus-visible {
 .portada h1::after { animation: crecer .6s ease-out .5s both; }
 @keyframes crecer { from { width: 0; } }
 
-/* Brasas de la portada: las crea JS con crearBrasas (la misma del modo espartano),
+/* brasas de la portada: las crea js con crearBrasas (la misma del modo espartano),
    pero aquí suben más despacio, menos alto y se apagan antes de llegar arriba */
 .portada { overflow: hidden; }
 .portada .brasas {
@@ -346,9 +346,9 @@ select:focus-visible, textarea:focus-visible {
 
 main.contenedor { padding-top: 1.5rem; }
 
-/* ---------- 6. Buscador del catálogo ----------
-   Una barra oscura y sencilla: buscador, píldoras de categoría, orden y favoritos */
-/* Usa las variables de color, así cambia con el modo claro/oscuro como el resto de la zona central */
+/* buscador del catálogo
+   una barra oscura y sencilla: buscador, píldoras de categoría, orden y favoritos */
+/* usa las variables de color, así cambia con el modo claro/oscuro como el resto de la zona central */
 .controles {
   color: var(--texto);
   color-scheme: light;
@@ -395,7 +395,7 @@ body.oscuro .controles { color-scheme: dark; }   /* listas desplegables oscuras 
 .controles select option:hover { background: var(--acento); color: #fff; }
 .controles input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px var(--fondo) inset; -webkit-text-fill-color: var(--texto); }
 
-/* "Limpiar filtros": discreto, sin relleno */
+/* "limpiar filtros": discreto, sin relleno */
 .controles .boton {
   min-height: 40px;
   padding: .4rem .9rem;
@@ -408,7 +408,7 @@ body.oscuro .controles { color-scheme: dark; }   /* listas desplegables oscuras 
 }
 .controles .boton:hover { color: var(--texto); border-color: var(--acento-hover); box-shadow: none; }
 
-/* Buscador con una lupa dibujada dentro */
+/* buscador con una lupa dibujada dentro */
 .controles .buscar input {
   min-height: 48px;
   padding-left: 2.7rem;
@@ -417,13 +417,13 @@ body.oscuro .controles { color-scheme: dark; }   /* listas desplegables oscuras 
 }
 .controles .buscar input:focus { box-shadow: 0 0 12px rgba(211, 32, 43, .3); }
 
-/* Ordenar: la etiqueta pequeña al lado del desplegable */
+/* ordenar: la etiqueta pequeña al lado del desplegable */
 .controles .orden { flex-direction: row; align-items: center; gap: .6rem; }
 .controles .orden label { white-space: nowrap; }
 .controles .orden select { min-height: 40px; padding: .35rem .7rem; font-size: .85rem; }
 
-/* Píldoras de categoría: el radio está escondido y se pinta el span de al lado.
-   En el móvil van en una sola fila que se desliza de lado, para no ocupar tanto */
+/* píldoras de categoría: el radio está escondido y se pinta el span de al lado.
+   en el móvil van en una sola fila que se desliza de lado, para no ocupar tanto */
 .categorias { border: 0; margin: 0; padding: 0; min-width: 0; }
 .chips { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .chip { position: relative; }   /* el radio escondido se coloca dentro de su píldora (si no, estiraba la página en el móvil) */
@@ -447,7 +447,7 @@ body.oscuro .controles { color-scheme: dark; }   /* listas desplegables oscuras 
 .controles .chips .chip input:checked + span { background: var(--acento); border-color: var(--acento); color: #fff; }
 .chip input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
 
-/* "Solo favoritos" como interruptor: la bolita (::before) se mueve a la derecha al activarlo */
+/* "solo favoritos" como interruptor: la bolita (::before) se mueve a la derecha al activarlo */
 .controles .interruptor input {
   appearance: none;
   -webkit-appearance: none;
@@ -506,7 +506,7 @@ textarea { resize: vertical; min-height: 110px; }
   border-left: 3px solid var(--acento);
 }
 
-/* Desplegables con mi estilo (solo Chrome y Edge nuevos; en los demás sale el normal) */
+/* desplegables con mi estilo (solo chrome y edge nuevos; en los demás sale el normal) */
 @supports (appearance: base-select) {
   select, select::picker(select) { appearance: base-select; }
   select::picker(select) {
@@ -524,7 +524,7 @@ textarea { resize: vertical; min-height: 110px; }
   select option::checkmark { color: #fff; }
 }
 
-/* ---------- 7. Tarjetas ---------- */
+/* tarjetas */
 .rejilla {
   display: grid;
   grid-template-columns: minmax(0, 1fr);   /* móvil: una columna (minmax para que la tarjeta no se ensanche) */
@@ -538,21 +538,20 @@ textarea { resize: vertical; min-height: 110px; }
 .arma      { --cat: var(--arma); }
 .reino     { --cat: var(--reino); }
 
-/* Tarjeta que se gira: las dos caras están en la misma celda del grid, una encima de otra.
+/* tarjeta que se gira: las dos caras están en la misma celda del grid, una encima de otra.
    --giro dice cuánto está girada (0 = se ve la imagen, 180deg = se ve la información).
-   Se gira con el ratón encima, con el teclado (al llegar a sus botones) o tocándola en el móvil (clase "girada") */
+   se gira con los dos botones redondos (js pone la clase "girada") o con el teclado al llegar
+   a los botones de atrás. antes también giraba con el ratón encima (hover), pero lo quité porque
+   en el ordenador el ratón ya está encima al ir a pulsar el botón y parecía que el botón no hacía nada */
 .tarjeta {
   --giro: 0deg;
   display: grid;
   grid-template-rows: minmax(0, 1fr);   /* las caras no pueden estirar la tarjeta */
   aspect-ratio: 4 / 5;
-  min-height: 0;                        /* así TODAS miden lo mismo, tengan el texto que tengan */
+  min-height: 0;                        /* así todas miden lo mismo, tengan el texto que tengan */
 }
-.tarjeta.girada, .tarjeta:has(:focus-visible) { --giro: 180deg; }
-/* con ratón y pantalla grande se gira al pasar por encima; en el móvil, al tocarla (lo hace JS) */
-@media (hover: hover) and (min-width: 768px) {
-  .tarjeta:hover { --giro: 180deg; }
-}
+/* con el teclado solo gira al llegar a algo de la parte de atrás (.dorso), no al llegar al botón de girar */
+.tarjeta.girada, .tarjeta:has(.dorso :focus-visible) { --giro: 180deg; }
 
 .cara {
   grid-area: 1 / 1;
@@ -583,10 +582,7 @@ textarea { resize: vertical; min-height: 110px; }
   scrollbar-width: thin;
   scrollbar-color: var(--borde) transparent;
 }
-.tarjeta.girada .dorso, .tarjeta:has(:focus-visible) .dorso { pointer-events: auto; }
-@media (hover: hover) and (min-width: 768px) {
-  .tarjeta:hover .dorso { pointer-events: auto; }
-}
+.tarjeta.girada .dorso, .tarjeta:has(.dorso :focus-visible) .dorso { pointer-events: auto; }
 
 /* delante: la imagen ocupa toda la tarjeta y el nombre va encima, abajo */
 .frente img {
@@ -596,7 +592,7 @@ textarea { resize: vertical; min-height: 110px; }
   object-fit: cover;             /* recorta sin deformar */
   object-position: center 30%;   /* un poco hacia arriba para no cortar caras */
 }
-/* Reinos: para que los paisajes no se vean planos les pongo una viñeta (bordes oscuros)
+/* reinos: para que los paisajes no se vean planos les pongo una viñeta (bordes oscuros)
    y un poco más de contraste */
 .reino .frente img { filter: contrast(1.12) saturate(1.15) brightness(.95); }
 .reino .frente::before {
@@ -607,36 +603,57 @@ textarea { resize: vertical; min-height: 110px; }
   pointer-events: none;
   z-index: 1;   /* encima de la imagen (con el filter, la imagen se pinta por encima si no) */
 }
-.frente h3, .frente::after { z-index: 2; }   /* el nombre y el icono, encima de la viñeta */
-
-/* iconito de girar en la esquina, para que se sepa que la tarjeta tiene algo detrás */
-.frente::after {
-  content: "";
-  position: absolute;
-  top: .6rem;
-  right: .6rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--acento-hover);
-  background: rgba(0, 0, 0, .6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-3-6.7'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E") center / 16px no-repeat;
-  box-shadow: 0 0 10px rgba(211, 32, 43, .5);
-}
-.frente h3 {
+/* pie de la cara de delante: franja oscura abajo con el nombre */
+.frente-pie {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  margin: 0;
+  z-index: 2;   /* encima de la viñeta de los reinos */
   padding: 3rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .92) 35%, transparent);
+}
+.frente h3 {
+  margin: 0;
   color: #fff;
   font-size: 1.15rem;
   letter-spacing: .06em;
   text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
-  background: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent);
 }
 
-/* Tarjetas sin imagen: un icono de la categoría (SVG metido en el CSS) */
+/* botones redondos de girar: uno en cada cara, arriba a la derecha. el icono es una flecha
+   dibujada con svg dentro del css; en "volver" le doy la vuelta (scaleX) para que gire al revés */
+.girar, .volver {
+  width: 36px;    /* lo bastante grande para pulsarlo con el dedo */
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--acento-hover);
+  background: rgba(0, 0, 0, .6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-3-6.7'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E") center / 17px no-repeat;
+  box-shadow: 0 0 10px rgba(211, 32, 43, .5);
+  cursor: pointer;
+  transition: background-color .2s, box-shadow .2s;
+}
+.girar:hover, .volver:hover { background-color: var(--acento); box-shadow: 0 0 16px rgba(236, 58, 69, .9); }
+/* el de delante va encima de la imagen, en la esquina */
+.girar {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  z-index: 2;   /* encima de la viñeta de los reinos */
+}
+/* el de detrás va dentro de la cabecera (a la derecha de la categoría) */
+.volver {
+  flex: none;
+  align-self: center;
+  transform: scaleX(-1);   /* flecha al revés */
+}
+
+/* tarjetas sin imagen: un icono de la categoría (svg metido en el css) */
 .tarjeta .marcador {
   height: 100%;
   background-color: var(--fondo);
@@ -659,8 +676,8 @@ textarea { resize: vertical; min-height: 110px; }
 }
 .tarjeta .dato { color: var(--suave); font-size: .85rem; }
 .dorso > * { flex-shrink: 0; }   /* si falta sitio, lo único que se encoge es la descripción */
-/* la descripción se corta a las 5 líneas con "…" (entera se lee en "Ver ficha");
-   el hueco que sobre va encima de "Poder", así los botones quedan abajo del todo */
+/* la descripción se corta a las 5 líneas con "…" (entera se lee en "ver ficha");
+   el hueco que sobre va encima de "poder", así los botones quedan abajo del todo */
 .tarjeta .descripcion {
   flex: 0 1 auto;
   font-size: .9rem;
@@ -674,7 +691,7 @@ textarea { resize: vertical; min-height: 110px; }
 }
 .tarjeta .descripcion + .dato { margin-top: auto; }
 
-/* En tableta las tarjetas son estrechas: la parte de atrás va más apretada */
+/* en tableta las tarjetas son estrechas: la parte de atrás va más apretada */
 @media (min-width: 768px) and (max-width: 1279px) {
   .dorso { padding: .85rem; gap: .4rem; }
   .tarjeta .dato { font-size: .78rem; }
@@ -683,7 +700,7 @@ textarea { resize: vertical; min-height: 110px; }
   .acciones .boton { min-height: 36px; padding: .3rem .35rem; font-size: .7rem; }
 }
 
-/* barra de poder: el ancho lo pone JS */
+/* barra de poder: el ancho lo pone js */
 .barra-poder {
   height: 10px;
   background: var(--borde);
@@ -701,10 +718,11 @@ body.oscuro .peligro { color: var(--enemigo); }
 
 .acciones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .4rem; }
 .acciones .boton { flex: 1; min-width: 0; padding: .4rem .5rem; font-size: .8rem; white-space: nowrap; }   /* siempre en una línea */
-/* "Editar" es un enlace, pero lo pongo con pinta de botón */
+/* "editar" es un enlace, pero lo pongo con pinta de botón */
 a.boton { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
-/* cabecera de la parte de atrás: categoría a la izquierda y "Editar" (si es tuya) a la derecha */
-.dorso-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+/* cabecera de la parte de atrás: categoría a la izquierda y "editar" (si es tuya) a la derecha */
+.dorso-cabeza { display: flex; align-items: baseline; gap: .75rem; }
+.dorso-cabeza .etiqueta { flex: 1; }   /* la categoría ocupa lo que sobra y empuja "editar" y "volver" a la derecha */
 .dorso .editar {
   color: var(--acento-hover);
   font-size: .75rem;
@@ -726,7 +744,7 @@ a.boton { display: inline-flex; align-items: center; justify-content: center; te
   color: var(--suave);
 }
 
-/* ---------- 8. Animaciones que activa JS ---------- */
+/* animaciones que activa js */
 .tarjeta.aparece { animation: aparece .5s ease both; }
 @keyframes aparece {
   from { opacity: 0; transform: translateY(20px); }
@@ -741,7 +759,7 @@ a.boton { display: inline-flex; align-items: center; justify-content: center; te
   * { animation: none !important; transition: none !important; }
 }
 
-/* ---------- 9. Ficha (dialog) ---------- */
+/* ficha (dialog) */
 dialog {
   width: min(92vw, 520px);
   border: 2px solid var(--acento);
@@ -769,7 +787,7 @@ dialog dl { margin: 0 0 1rem; }
 dialog dt { font-weight: bold; margin-top: .5rem; }
 dialog dd { margin: 0; color: var(--suave); }
 
-/* ---------- 10. Formulario ---------- */
+/* formulario */
 .formulario {
   background: linear-gradient(180deg, var(--panel), var(--panel2));
   border: 1px solid var(--borde);
@@ -790,7 +808,7 @@ dialog dd { margin: 0; color: var(--suave); }
   min-height: 1.2em;
   margin: 0;
 }
-/* campo con error (aria-invalid lo pone JS) */
+/* campo con error (aria-invalid lo pone js) */
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--enemigo); }
 
 .mensaje-ok {
@@ -813,7 +831,7 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   padding: .6rem .9rem;
 }
 
-/* ---------- 11. Documento de diseño ---------- */
+/* documento de diseño */
 .documento { padding: 1.5rem 1rem 2rem; }
 .documento section { margin-bottom: 2rem; }
 .documento h2 { border-bottom: 2px solid var(--acento); padding-bottom: .3rem; }
@@ -839,9 +857,9 @@ th { background: var(--acento); color: var(--acento-texto); }
   background: var(--panel);
 }
 .wire div { border: 1px solid var(--suave); padding: .4rem; text-align: center; border-radius: 4px; }
-.wire .fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; border: 0; padding: 0; }
+.wire .fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; border: 0; padding: 0; }
 
-/* ---------- 12. Pie de página ---------- */
+/* pie de página */
 .pie {
   color: #b9b0a9;
   border-top: 3px solid var(--acento);
@@ -877,7 +895,7 @@ th { background: var(--acento); color: var(--acento-texto); }
 .pie .redes svg { width: 22px; height: 22px; fill: currentColor; }
 .pie .redes svg.trazo { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-/* ---------- TABLETA (768px o más) ---------- */
+/* tableta (768px o más) */
 @media (min-width: 768px) {
   /* portada más alta y el degradado de izquierda (oscuro) a derecha (se ve la foto) */
   .portada {
@@ -902,7 +920,7 @@ th { background: var(--acento); color: var(--acento-texto); }
   .pie .contenedor { grid-template-columns: 1fr auto; align-items: center; }
 }
 
-/* ---------- ESCRITORIO (1280px o más) ---------- */
+/* escritorio (1280px o más) */
 @media (min-width: 1280px) {
   .logo img { height: 46px; }
   .logo-portada { width: 440px; }
@@ -928,9 +946,9 @@ th { background: var(--acento); color: var(--acento-texto); }
 }
 
 
-/* ---------- EASTER EGG: MODO ESPARTANO ----------
-   JS pone la clase "espartano" al body y mete una capa con llamas, brasas y texto.
-   La capa no se puede pulsar y los lectores de pantalla la ignoran. */
+/* easter egg: modo espartano
+   js pone la clase "espartano" al body y mete una capa con llamas, brasas y texto.
+   la capa no se puede pulsar y los lectores de pantalla la ignoran. */
 .fuego-capa {
   position: fixed;
   inset: 0;
@@ -991,7 +1009,7 @@ th { background: var(--acento); color: var(--acento-texto); }
   100% { transform: translate(var(--deriva, 0), -105vh); opacity: 0; }
 }
 
-/* "¡ESPARTA!" entra grande, golpea y se va */
+/* "¡esparta!" entra grande, golpea y se va */
 .grito-texto {
   position: absolute;
   top: 50%;
@@ -1032,11 +1050,11 @@ body.espartano .contenedor { animation: temblor .12s linear infinite; }
 }
 
 
-/* ---------- Imagen del formulario ---------- */
+/* imagen del formulario */
 input[type="file"] {
   width: 100%;
   max-width: 100%;
-  overflow: hidden;          /* en el móvil el texto "Ningún archivo..." se salía */
+  overflow: hidden;          /* en el móvil el texto "ningún archivo..." se salía */
   text-overflow: ellipsis;
   white-space: nowrap;
   padding: .5rem;
@@ -1059,7 +1077,7 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
 }
 input[type="file"]:hover { border-color: var(--acento); }
-/* en móvil no cabe el botón y el texto "Ningún archivo seleccionado": dejo solo el botón
+/* en móvil no cabe el botón y el texto "ningún archivo seleccionado": dejo solo el botón
    (cuando se elige una imagen ya sale la vista previa debajo) */
 @media (max-width: 479px) {
   input[type="file"] { color: transparent; }
@@ -1081,8 +1099,8 @@ input[type="file"][aria-invalid="true"] { border-color: var(--enemigo); }
 .lista-propias img { width: 48px; height: 60px; object-fit: cover; border-radius: 4px; flex: none; }
 .lista-propias li span { flex: 1; }
 
-/* ---------- Panel del código secreto (en el pie) ----------
-   Una tecla por paso; se encienden en rojo según se aciertan */
+/* panel del código secreto (en el pie)
+   una tecla por paso; se encienden en rojo según se aciertan */
 .codigo { margin-top: 1.2rem; }
 .codigo-titulo {
   font-size: .75rem;
